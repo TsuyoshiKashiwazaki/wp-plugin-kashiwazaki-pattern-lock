@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>パターンの入力のしかた - Kashiwazaki Pattern Lock マニュアル</title>
+    <meta name="description" content="マウス・指・1 点ずつ・キーボードの 4 通りがあります。どの方法でも、同じ順番なら同じパターンになります。">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Kashiwazaki Pattern Lock</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+        </div>
+        <ul>
+            <li class="section-label">はじめに</li>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="setup.html">インストール</a></li>
+            <li><a href="admin-initial.html">最初のパターンを決める</a></li>
+            <li><a href="check.html">設定した後に確かめる</a></li>
+            <li class="section-label">ログインする</li>
+            <li><a href="login.html">ログイン画面の使い方</a></li>
+            <li><a href="login-mobile.html">パターンの入力のしかた</a></li>
+            <li><a href="pattern-rules.html">パターンの決まりと選び方</a></li>
+            <li><a href="login-errors.html">ログインに失敗したとき</a></li>
+            <li class="section-label">管理画面</li>
+            <li><a href="admin.html">管理画面の見方</a></li>
+            <li><a href="change.html">パターンの変更</a></li>
+            <li><a href="clear.html">パターンの解除</a></li>
+            <li><a href="limits.html">ログイン制限の設定</a></li>
+            <li><a href="unlock.html">いまの制限と解除</a></li>
+            <li><a href="cloudflare.html">Cloudflare を使っているサイト</a></li>
+            <li class="section-label">もっと知る</li>
+            <li><a href="scope.html">パターンが必要な場所</a></li>
+            <li><a href="examples.html">目的別の使い方の例</a></li>
+            <li class="section-label">困ったとき</li>
+            <li><a href="recovery.html">パターンを忘れたとき</a></li>
+            <li><a href="maintenance.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>パターンの入力のしかた</h1>
+        
+        <p class="lead">マウス・指・1 点ずつ・キーボードの 4 通りがあります。どの方法でも、同じ順番なら同じパターンになります。</p>
+
+        <figure class="infographic"><img src="images/infographics/login-mobile.png" alt="使っている機器に合わせて選べます" class="lightbox-trigger"><figcaption>使っている機器に合わせて選べます</figcaption></figure>
+        <section><h2>マウスでなぞる</h2>
+        <div class="step"><div class="step-number">1</div><div class="step-content"><p>最初の点の上で、マウスのボタンを押します。</p></div></div>
+        <div class="step"><div class="step-number">2</div><div class="step-content"><p>押したまま、次の点へ動かします。通った点が青くなります。</p></div></div>
+        <div class="step"><div class="step-number">3</div><div class="step-content"><p>最後の点でボタンを離します。</p></div></div><figure class="screenshot" style="max-width:360px"><img src="images/screenshots/32-pad-drawing.png" alt="ボタンを押したまま動かしているところ" class="lightbox-trigger"><figcaption>ボタンを押したまま動かしているところ</figcaption></figure>
+        </section>
+        <section><h2>スマートフォン・タブレットでなぞる</h2><p>最初の点に指を置き、離さずに次の点へすべらせます。点の上でなぞっている間は、画面は動きません。画面を上下に動かしたいときは、点の外を触ってください。</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;"><div style="flex:1 1 260px;max-width:360px;"><figure class="screenshot"><img src="images/screenshots/53-mobile-login.png" alt="スマートフォンで開いたところ" class="lightbox-trigger"><figcaption>スマートフォンで開いたところ</figcaption></figure></div><div style="flex:1 1 260px;max-width:360px;"><figure class="screenshot"><img src="images/screenshots/54-mobile-drawn.png" alt="指でなぞり終わったところ" class="lightbox-trigger"><figcaption>指でなぞり終わったところ</figcaption></figure></div></div>
+        <div class="callout callout-note">
+        <div class="callout-title">指は 1 本で</div><p>2 本目の指が触れても、入力には数えません。</p></div>
+        </section>
+        <section><h2>1 点ずつ押す</h2><p>なぞりにくいときは、点を順番に 1 つずつ押しても入力できます。押すたびに線がつながります。</p><figure class="screenshot" style="max-width:360px"><img src="images/screenshots/41-tap.png" alt="1、4、7 の順に押したところ" class="lightbox-trigger"><figcaption>1、4、7 の順に押したところ</figcaption></figure>
+        </section>
+        <section><h2>キーボードで選ぶ</h2><p>マウスや指を使わずに入力できます。Tab キーで点へ移ると、いまいる点に二重の輪が付きます。</p>
+        <table><thead><tr><th>キー</th><th>はたらき</th></tr></thead><tbody><tr><td>Tab</td><td>点の入力欄へ移ります</td></tr><tr><td>↑ ↓ ← →</td><td>となりの点へ移ります</td></tr><tr><td>Enter・Space</td><td>いまいる点を選びます</td></tr><tr><td>Backspace</td><td>最後に選んだ点を 1 つ戻します</td></tr><tr><td>Esc</td><td>全部消します</td></tr></tbody></table><figure class="screenshot" style="max-width:360px"><img src="images/screenshots/42-keyboard.png" alt="1 と 2 を選び、5 に移ったところ" class="lightbox-trigger"><figcaption>1 と 2 を選び、5 に移ったところ</figcaption></figure>
+        </section>
+        <section><h2>間違えたとき</h2><p>もう一度なぞり始めると、前の入力は自動で消えます。「入力を消す」を押す必要はありません。</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;"><div style="flex:1 1 260px;max-width:360px;"><figure class="screenshot"><img src="images/screenshots/36-pad-done.png" alt="間違えてなぞり終わった" class="lightbox-trigger"><figcaption>間違えてなぞり終わった</figcaption></figure></div><div style="flex:1 1 260px;max-width:360px;"><figure class="screenshot"><img src="images/screenshots/37-pad-redraw.png" alt="なぞり直すと、最初からになる" class="lightbox-trigger"><figcaption>なぞり直すと、最初からになる</figcaption></figure></div></div><p>1 点ずつ押しているときと、キーボードのときは、前の続きになります。最初からやり直すには「入力を消す」か Esc キーを使います。</p>
+        </section>
+
+        <nav class="page-nav">
+            <a href="login.html" class="prev">&laquo; ログイン画面の使い方</a>
+            <a href="pattern-rules.html" class="next">パターンの決まりと選び方 &raquo;</a>
+        </nav>
+
+        <footer class="manual-footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛 (Tsuyoshi Kashiwazaki)</a></p>
+            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.2 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
+        </footer>
+    </main>
+
+    <div class="lightbox"></div>
+    <script src="js/manual.js"></script>
+</body>
+</html>

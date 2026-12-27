@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloudflare を使っているサイト - Kashiwazaki Pattern Lock マニュアル</title>
+    <meta name="description" content="Cloudflare を通すと、サイトからは全員が同じ場所から来たように見えます。そのままでは、1 人の失敗で全員が止まることがあります。">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Kashiwazaki Pattern Lock</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+        </div>
+        <ul>
+            <li class="section-label">はじめに</li>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="setup.html">インストール</a></li>
+            <li><a href="admin-initial.html">最初のパターンを決める</a></li>
+            <li><a href="check.html">設定した後に確かめる</a></li>
+            <li class="section-label">ログインする</li>
+            <li><a href="login.html">ログイン画面の使い方</a></li>
+            <li><a href="login-mobile.html">パターンの入力のしかた</a></li>
+            <li><a href="pattern-rules.html">パターンの決まりと選び方</a></li>
+            <li><a href="login-errors.html">ログインに失敗したとき</a></li>
+            <li class="section-label">管理画面</li>
+            <li><a href="admin.html">管理画面の見方</a></li>
+            <li><a href="change.html">パターンの変更</a></li>
+            <li><a href="clear.html">パターンの解除</a></li>
+            <li><a href="limits.html">ログイン制限の設定</a></li>
+            <li><a href="unlock.html">いまの制限と解除</a></li>
+            <li><a href="cloudflare.html">Cloudflare を使っているサイト</a></li>
+            <li class="section-label">もっと知る</li>
+            <li><a href="scope.html">パターンが必要な場所</a></li>
+            <li><a href="examples.html">目的別の使い方の例</a></li>
+            <li class="section-label">困ったとき</li>
+            <li><a href="recovery.html">パターンを忘れたとき</a></li>
+            <li><a href="maintenance.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>Cloudflare を使っているサイト</h1>
+        
+        <p class="lead">Cloudflare を通すと、サイトからは全員が同じ場所から来たように見えます。そのままでは、1 人の失敗で全員が止まることがあります。</p>
+
+        <figure class="infographic"><img src="images/infographics/cloudflare.png" alt="オンにすると、1 人ずつ見分けて数えます" class="lightbox-trigger"><figcaption>オンにすると、1 人ずつ見分けて数えます</figcaption></figure>
+        <section><h2>ふだんは何もしなくて大丈夫です</h2><p>「本当の接続元の IP アドレスを使う」は、最初からオンです。Cloudflare を使っていないサイトでは、オンのままでも何も変わりません。</p><figure class="screenshot"><img src="images/screenshots/65-cloudflare.png" alt="最初の設定" class="lightbox-trigger"><figcaption>最初の設定</figcaption></figure>
+        </section>
+        <section><h2>状態を見る</h2><p>「Cloudflare の状態とくわしい説明」を押すと、いまの状態が出ます。</p><figure class="screenshot"><img src="images/screenshots/66-cloudflare-open.png" alt="Cloudflare を使っていないサイトの例" class="lightbox-trigger"><figcaption>Cloudflare を使っていないサイトの例</figcaption></figure>
+        <h3>「いまのアクセス」の意味</h3>
+        <table><thead><tr><th>表示</th><th>意味</th><th>すること</th></tr></thead><tbody><tr><td>Cloudflare 経由です</td><td>1 人ずつ見分けられています。</td><td>ありません</td></tr><tr><td>Cloudflare 経由です（サーバー側で、本当の IP アドレスに直してあります）</td><td>サーバーの設定で、すでに見分けられています。</td><td>ありません</td></tr><tr><td>Cloudflare 経由ではありません</td><td>Cloudflare を使っていないか、Cloudflare を通らずに開いています。</td><td>使っているはずなら、サイトのいつもの URL で開いているかを確かめます</td></tr><tr><td>Cloudflare 経由と確かめられません</td><td>Cloudflare の印は付いていますが、間に別のしくみが入っています。</td><td>サーバーの管理者に、接続のしかたを確かめてもらいます</td></tr></tbody></table><figure class="screenshot"><img src="images/screenshots/72-cf-restored.png" alt="サーバー側で直してある例" class="lightbox-trigger"><figcaption>サーバー側で直してある例</figcaption></figure><figure class="screenshot"><img src="images/screenshots/73-cf-outside.png" alt="確かめられない例" class="lightbox-trigger"><figcaption>確かめられない例</figcaption></figure>
+        </section>
+        <section><h2>「IP アドレスの範囲」の意味</h2><p>Cloudflare から来た通信かどうかを見分けるための一覧です。パターンを設定している間、1 日に 1 回、Cloudflare の公式の窓口から取り寄せます。サイトの情報は送りません。</p>
+        <table><thead><tr><th>表示</th><th>意味</th></tr></thead><tbody><tr><td>公式 API から取得（最終更新: 日時）</td><td>新しい一覧を使っています。</td></tr><tr><td>公式 API から取得（最終更新: 日時。その後の取得に失敗: 理由）</td><td>前に取り寄せた一覧を使っています。その後の取り寄せは、失敗しました。</td></tr><tr><td>内蔵の一覧（自動取得は未実施）</td><td>まだ取り寄せていません。プラグインに入っている一覧で動きます。</td></tr><tr><td>内蔵の一覧（自動取得に失敗: 理由）</td><td>取り寄せられませんでした。プラグインに入っている一覧で動きます。</td></tr><tr><td>内蔵の一覧（日時 に取得した一覧は、使えなくなりました）</td><td>前に取り寄せた一覧が、45 日を過ぎるなどして使えなくなりました。プラグインに入っている一覧で動きます。取り寄せにも失敗しているときは、後ろに理由が付きます。</td></tr></tbody></table><p>どの表示でも、ログイン制限は働きます。</p>
+        <h3>取り寄せに失敗した理由</h3>
+        <table><thead><tr><th>表示</th><th>考えられること</th></tr></thead><tbody><tr><td>通信できません。外部への HTTP 通信を禁止する設定ではありませんか</td><td>サーバーから外への通信が止められているか、一時的に通信できなかったなどです。翌日にまた取り寄せます。何日も続くときは、サーバーの管理者に確かめます。</td></tr><tr><td>公式 API が成功以外の応答を返しました</td><td>Cloudflare 側の一時的な不調などです。翌日にまた取り寄せます。</td></tr><tr><td>公式 API の応答が想定と違いました</td><td>途中で別の内容に変わったなどです。翌日にまた取り寄せます。</td></tr><tr><td>公式 API の応答に使えない範囲がありました</td><td>安全のため、その一覧は使いませんでした。翌日にまた取り寄せます。</td></tr><tr><td>データベースに保存できませんでした</td><td>サイトに保存できていません。サーバーの空き容量などを確かめます。</td></tr></tbody></table>
+        </section>
+        <section><h2>オフにするとき</h2><p>チェックを外して「ログイン制限を保存」を押します。一覧の取り寄せも止まります。Cloudflare を通しているサイトでは、1 人の失敗で全員が止まることがあるので、オフはおすすめしません。</p><figure class="screenshot"><img src="images/screenshots/69-cloudflare-off.png" alt="オフにしたところ" class="lightbox-trigger"><figcaption>オフにしたところ</figcaption></figure>
+        </section>
+        <section><h2>Cloudflare 以外のサービスを使っているとき</h2><p>ほかの CDN などを通すサイトでも、全員が同じ場所に見えることがあります。その場合は、サイトを作った人やサーバーの管理者に、設定を頼んでください。設定のしかたは、管理画面の「使い方・困ったとき」のタブの「開発者向けの設定方法」にあります。</p>
+        </section>
+
+        <nav class="page-nav">
+            <a href="unlock.html" class="prev">&laquo; いまの制限と解除</a>
+            <a href="scope.html" class="next">パターンが必要な場所 &raquo;</a>
+        </nav>
+
+        <footer class="manual-footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛 (Tsuyoshi Kashiwazaki)</a></p>
+            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.2 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
+        </footer>
+    </main>
+
+    <div class="lightbox"></div>
+    <script src="js/manual.js"></script>
+</body>
+</html>

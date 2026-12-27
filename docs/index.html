@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>概要 - Kashiwazaki Pattern Lock マニュアル</title>
+    <meta name="description" content="WordPress のログイン画面に、9 つの点をなぞる「パターン」を足すプラグインです。ユーザー名・パスワード・パターンの 3 つがそろった人だけがログインできます。">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,108 +12,71 @@
     <nav class="sidebar">
         <div class="sidebar-header">
             <h2 style="color:#fff;">Kashiwazaki Pattern Lock</h2>
-            <span class="version">v1.0.1</span>
-            <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
         </div>
         <ul>
+            <li class="section-label">はじめに</li>
             <li><a href="index.html">概要</a></li>
-            <li><a href="setup.html">インストール・初期設定</a></li>
-            <li><a href="login.html">ログイン画面のパターン入力</a></li>
-            <li><a href="admin-initial.html">管理画面：初期設定</a></li>
-            <li><a href="admin.html">管理画面：設定済み</a></li>
-            <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+            <li><a href="setup.html">インストール</a></li>
+            <li><a href="admin-initial.html">最初のパターンを決める</a></li>
+            <li><a href="check.html">設定した後に確かめる</a></li>
+            <li class="section-label">ログインする</li>
+            <li><a href="login.html">ログイン画面の使い方</a></li>
+            <li><a href="login-mobile.html">パターンの入力のしかた</a></li>
+            <li><a href="pattern-rules.html">パターンの決まりと選び方</a></li>
+            <li><a href="login-errors.html">ログインに失敗したとき</a></li>
+            <li class="section-label">管理画面</li>
+            <li><a href="admin.html">管理画面の見方</a></li>
+            <li><a href="change.html">パターンの変更</a></li>
+            <li><a href="clear.html">パターンの解除</a></li>
+            <li><a href="limits.html">ログイン制限の設定</a></li>
+            <li><a href="unlock.html">いまの制限と解除</a></li>
+            <li><a href="cloudflare.html">Cloudflare を使っているサイト</a></li>
+            <li class="section-label">もっと知る</li>
+            <li><a href="scope.html">パターンが必要な場所</a></li>
+            <li><a href="examples.html">目的別の使い方の例</a></li>
+            <li class="section-label">困ったとき</li>
+            <li><a href="recovery.html">パターンを忘れたとき</a></li>
+            <li><a href="maintenance.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
             <li><a href="glossary.html">用語集</a></li>
         </ul>
     </nav>
 
     <main class="content">
         <h1>Kashiwazaki Pattern Lock マニュアル</h1>
-        <img src="images/main-visual.png" alt="Kashiwazaki Pattern Lock メインビジュアル" style="width:100%; border-radius:8px; margin-bottom:24px;">
-        <p class="lead">WordPress 標準のログイン画面に、9点のうち4点以上をなぞるパターン入力を追加するプラグインです。ユーザー名・パスワード・パターンの3つがそろったときだけログインできます。</p>
+        <img src="images/main-visual.png" alt="Kashiwazaki Pattern Lock" style="width:100%;margin-bottom:24px;">
+        <p class="lead">WordPress のログイン画面に、9 つの点をなぞる「パターン」を足すプラグインです。ユーザー名・パスワード・パターンの 3 つがそろった人だけがログインできます。</p>
 
-        <section>
-            <h2>主要機能</h2>
-            <div class="feature-cards">
-                <div class="feature-card">
-                    <h3>9点パターンでログイン</h3>
-                    <p>ログイン画面に3×3の9点が表示されます。マウスや指でなぞるか、キーボードで選んでパターンを入力します。</p>
-                </div>
-                <div class="feature-card">
-                    <h3>管理画面で設定</h3>
-                    <p>サイト共通のパターンを1つ決めます。確認のため2回入力し、変更や解除も管理画面から行えます。</p>
-                </div>
-                <div class="feature-card">
-                    <h3>連続失敗を制限</h3>
-                    <p>認証の失敗が続くと、一定時間ログインを受け付けません。回数と時間は管理画面で変えられます。</p>
-                </div>
-            </div>
+        <figure class="infographic"><img src="images/infographics/overview.png" alt="パターンを決める、なぞってログインする、失敗が続くと止まる" class="lightbox-trigger"><figcaption>パターンを決める、なぞってログインする、失敗が続くと止まる</figcaption></figure>
+        <section><h2>このプラグインでできること</h2><ul><li>ログイン画面に、9 つの点の入力欄を足せます。ショートコードや、テーマの編集は要りません。</li><li>パソコンはマウス、スマートフォンは指でなぞって入力できます。1 点ずつ押す入力と、キーボードでの入力もできます。</li><li>間違いが続いた相手のログインを、決めた時間だけ止められます。回数と時間は変えられます。</li><li>止まってしまった人の制限を、管理者がボタン 1 つで解けます。</li><li>パスワードがほかの人に知られても、パターンを知らなければログイン画面からは入れません。</li></ul><figure class="screenshot" style="max-width:420px"><img src="images/screenshots/30-login.png" alt="ログイン画面。パスワードの下に、9 つの点が出ます" class="lightbox-trigger"><figcaption>ログイン画面。パスワードの下に、9 つの点が出ます</figcaption></figure>
         </section>
-
-        <figure class="infographic">
-            <img src="images/infographics/overview.png" alt="パターン認証の全体像">
-            <figcaption>図: パターン認証の全体像（設定 → ログイン → 制限）</figcaption>
-        </figure>
-
-        <section>
-            <h2>できること</h2>
-            <ul>
-                <li>WordPress 標準のログイン画面に、9点のパターン入力欄（4点以上で入力）を自動で表示します（ショートコードは不要です）。</li>
-                <li>PC ではマウス、スマートフォンやタブレットでは指でなぞって入力できます。</li>
-                <li>キーボードでも入力できます（矢印キーで移動、Space または Enter で選択）。</li>
-                <li>選んだ点と、点を結ぶ線が画面に表示されます。入力を消してやり直せます。</li>
-                <li>パターンは4点以上。同じ点は1つのパターン内で1回だけ使えます。</li>
-                <li>飛び越えた点がある場合は、途中の点も選ばれたものとして扱われます。</li>
-                <li>パターンを忘れた場合に備え、プラグインを無効化して元に戻す手順を用意しています。</li>
-            </ul>
+        <section><h2>はじめて使う人へ</h2><p>次の順に読むと、10 分ほどで使い始められます。</p>
+        <div class="step"><div class="step-number">1</div><div class="step-content"><a href="setup.html">インストール</a>：プラグインを入れて、有効にします。</div></div>
+        <div class="step"><div class="step-number">2</div><div class="step-content"><a href="admin-initial.html">最初のパターンを決める</a>：同じパターンを 2 回なぞって保存します。</div></div>
+        <div class="step"><div class="step-number">3</div><div class="step-content"><a href="check.html">設定した後に確かめる</a>：ログアウトする前に、別の窓でログインを試します。</div></div>
+        <div class="step"><div class="step-number">4</div><div class="step-content"><a href="recovery.html">パターンを忘れたとき</a>：戻し方を、忘れる前に読んでおきます。</div></div>
         </section>
-
-        <section>
-            <h2>画面の地図</h2>
-            <p>このマニュアルで説明している画面は、次のとおりです。</p>
-            <ul>
-                <li><a href="login.html">ログイン画面のパターン入力</a> — 利用者がログインするときに使う画面です。</li>
-                <li><a href="admin-initial.html">管理画面：初期設定</a> — はじめてパターンを決めるときの画面です。</li>
-                <li><a href="admin.html">管理画面：設定済み</a> — 設定の確認・変更・解除、ログイン制限の設定を行う画面です。</li>
-                <li><a href="setup.html">インストール・初期設定</a> — プラグインを有効化して、最初の設定までの流れです。</li>
-            </ul>
+        <section><h2>管理画面のようす</h2><p>設定は、左のメニューの「Kashiwazaki Pattern Lock」にまとまっています。画面は 3 つのタブに分かれています。</p><figure class="screenshot"><img src="images/screenshots/14-tab-pattern.png" alt="管理画面の「パターン」のタブ" class="lightbox-trigger"><figcaption>管理画面の「パターン」のタブ</figcaption></figure>
         </section>
-
-        <section>
-            <h2>目次</h2>
-            <ul>
-                <li><a href="index.html">概要</a> - プラグインの概要と主要機能の紹介</li>
-                <li><a href="setup.html">インストール・初期設定</a> - 有効化から最初のパターン設定まで</li>
-                <li><a href="login.html">ログイン画面のパターン入力</a> - 入力のしかた、状態表示、エラーの意味</li>
-                <li><a href="admin-initial.html">管理画面：初期設定</a> - はじめてパターンを決めるときの画面</li>
-                <li><a href="admin.html">管理画面：設定済み</a> - 状態の確認、変更、解除、ログイン制限</li>
-                <li><a href="troubleshooting.html">トラブルシューティング</a> - うまくいかないときの確認事項</li>
-                <li><a href="glossary.html">用語集</a> - このマニュアルで使う言葉の意味</li>
-            </ul>
+        <section><h2>使う前に知っておくこと</h2><ul><li><strong>パターンはサイトに 1 つです。</strong>利用者ごとに別のパターンにはできません。</li><li><strong>パターンが要るのは、WordPress の標準のログイン画面です。</strong>アプリからの接続などには要りません。くわしくは「<a href="scope.html">パターンが必要な場所</a>」をご覧ください。</li><li><strong>決めたパターンは、あとから画面で見られません。</strong>忘れたときは、新しく決め直します。</li></ul>
         </section>
-
-        <section>
-            <h2>動作要件</h2>
-            <ul>
-                <li>WordPress 6.0 以上</li>
-                <li>PHP 7.4 以上</li>
-                <li>モダンブラウザ（Chrome / Firefox / Safari / Edge の現行版）</li>
-                <li>パターン入力には JavaScript が必要です。</li>
-            </ul>
+        <section><h2>動く環境</h2>
+        <table><thead><tr><th>項目</th><th>内容</th></tr></thead><tbody><tr><td>WordPress</td><td>6.0 以上</td></tr><tr><td>PHP</td><td>7.4 以上</td></tr><tr><td>ブラウザ</td><td>Chrome・Firefox・Safari・Edge の、いま配布されている版</td></tr><tr><td>JavaScript</td><td>オンであること（ログインする人のブラウザ）</td></tr></tbody></table>
         </section>
-
-        <div class="callout callout-warning">
-            <div class="callout-title">ご注意</div>
-            <p>このパターン入力は、WordPress 標準のログイン画面だけが対象です。アプリ・外部サービスからの接続など、標準ログイン画面以外の方法ではパターンは求められません。詳しくは<a href="admin.html#scope">対応範囲</a>をご覧ください。</p>
-        </div>
+        <section><h2>目的から探す</h2>
+        <table><thead><tr><th>やりたいこと</th><th>読むページ</th></tr></thead><tbody><tr><td>パターンを変えたい</td><td><a href="change.html">パターンの変更</a></td></tr><tr><td>パターンをやめたい</td><td><a href="clear.html">パターンの解除</a></td></tr><tr><td>ログインできなくなった人を助けたい</td><td><a href="unlock.html">いまの制限と解除</a></td></tr><tr><td>パターンを忘れた</td><td><a href="recovery.html">パターンを忘れたとき</a></td></tr><tr><td>失敗してよい回数を変えたい</td><td><a href="limits.html">ログイン制限の設定</a></td></tr><tr><td>画面に出た文の意味を知りたい</td><td><a href="troubleshooting.html">困ったとき</a></td></tr><tr><td>分からない言葉がある</td><td><a href="glossary.html">用語集</a></td></tr></tbody></table>
+        </section>
 
         <nav class="page-nav">
             <span></span>
-            <a href="setup.html" class="next">インストール・初期設定 &raquo;</a>
+            <a href="setup.html" class="next">インストール &raquo;</a>
         </nav>
 
         <footer class="manual-footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛 (Tsuyoshi Kashiwazaki)</a></p>
-            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.1 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
+            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.2 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
         </footer>
     </main>
 

@@ -294,7 +294,7 @@ function kashiwazaki_pattern_lock_cloudflare_ranges_info() {
 	$fetched = kashiwazaki_pattern_lock_cloudflare_stored_ranges();
 	return array(
 		'source'     => null !== $fetched ? 'api' : 'builtin',
-		'fetched_at' => null !== $fetched ? $fetched['fetched_at'] : 0,
+		'fetched_at' => isset( $stored['fetched_at'] ) ? (int) $stored['fetched_at'] : 0,
 		'checked_at' => isset( $stored['checked_at'] ) ? (int) $stored['checked_at'] : 0,
 		'error'      => isset( $stored['error'] ) && is_string( $stored['error'] ) ? $stored['error'] : '',
 	);
@@ -305,11 +305,18 @@ function kashiwazaki_pattern_lock_cloudflare_ranges_info() {
  *
  * 公式: https://developers.cloudflare.com/api/resources/ips/methods/list/（認証は不要。サイトの情報は送らない）。
  * 取得に失敗したり、検査を通らなかったりしたときは、前に保存した一覧を残し、失敗の種類だけを記録する。
- * 管理画面の「Cloudflare 経由のとき、本当の接続元の IP アドレスを使う」がオフのときは、取得しない。
+ * パターンが未設定のとき（ログイン制限が働かないとき）と、管理画面の
+ * 「Cloudflare 経由のとき、本当の接続元の IP アドレスを使う」がオフのときは、取得しない。
  *
  * @return bool 保存できたとき true。
  */
 function kashiwazaki_pattern_lock_refresh_cloudflare_ranges() {
+	if ( ! kashiwazaki_pattern_lock_is_enabled() ) {
+		// WP-Cron は、ここへ来る前に次の回の予定を入れているので、それも消す。
+		kashiwazaki_pattern_lock_schedule_cloudflare_refresh();
+		return false;
+	}
+
 	$settings = kashiwazaki_pattern_lock_get_settings();
 	/**
 	 * Cloudflare の IP アドレスの範囲を、公式 API から自動で取得するかどうか（既定: 管理画面のチェックに従う）。
@@ -376,12 +383,21 @@ function kashiwazaki_pattern_lock_refresh_cloudflare_ranges() {
 add_action( KASHIWASAKI_PATTERN_LOCK_CF_CRON_HOOK, 'kashiwazaki_pattern_lock_refresh_cloudflare_ranges' );
 
 /**
- * 1 日 1 回の取得の予定を入れる（既にあれば何もしない）。
+ * 1 日 1 回の取得の予定を入れる（既にあれば何もしない）。パターンが未設定のときは、残っている予定を消す。
  *
  * @return void
  */
 function kashiwazaki_pattern_lock_schedule_cloudflare_refresh() {
-	if ( ! wp_next_scheduled( KASHIWASAKI_PATTERN_LOCK_CF_CRON_HOOK ) ) {
+	$scheduled = wp_next_scheduled( KASHIWASAKI_PATTERN_LOCK_CF_CRON_HOOK );
+
+	if ( ! kashiwazaki_pattern_lock_is_enabled() ) {
+		if ( $scheduled ) {
+			wp_clear_scheduled_hook( KASHIWASAKI_PATTERN_LOCK_CF_CRON_HOOK );
+		}
+		return;
+	}
+
+	if ( ! $scheduled ) {
 		wp_schedule_event( time() + MINUTE_IN_SECONDS, 'daily', KASHIWASAKI_PATTERN_LOCK_CF_CRON_HOOK );
 	}
 }
@@ -474,7 +490,10 @@ function kashiwazaki_pattern_lock_restore_cloudflare_ip( $remote ) {
 /**
  * このアクセスの、Cloudflare との関係を返す（管理画面の表示用）。
  *
- * @return string 'via'（Cloudflare 経由で、本当の IP を取れる）・'outside'（Cloudflare のヘッダーはあるが、接続元が Cloudflare の範囲の外）・'none'（Cloudflare 経由ではない）。
+ * サーバー側（nginx の real_ip など）で REMOTE_ADDR を本当の接続元に直してある構成では、REMOTE_ADDR と
+ * CF-Connecting-IP が同じ値になる。この場合は 'restored' を返す（失敗は、もう本当の IP アドレスで数えられている）。
+ *
+ * @return string 'via'（Cloudflare 経由で、本当の IP を取れる）・'restored'（サーバー側で本当の IP に直してある）・'outside'（Cloudflare のヘッダーはあるが、接続元が Cloudflare の範囲の外）・'none'（Cloudflare 経由ではない）。
  */
 function kashiwazaki_pattern_lock_cloudflare_status() {
 	$remote = isset( $_SERVER['REMOTE_ADDR'] ) ? trim( (string) $_SERVER['REMOTE_ADDR'] ) : '';
@@ -488,6 +507,9 @@ function kashiwazaki_pattern_lock_cloudflare_status() {
 		if ( kashiwazaki_pattern_lock_ip_in_cidr( $remote, $cidr ) ) {
 			return 'via';
 		}
+	}
+	if ( strtolower( $remote ) === strtolower( trim( $_SERVER['HTTP_CF_CONNECTING_IP'] ) ) ) {
+		return 'restored';
 	}
 	return 'outside';
 }
@@ -532,21 +554,56 @@ function kashiwazaki_pattern_lock_get_client_ip() {
 }
 
 /**
+ * 失敗を数える単位にそろえた IP アドレスを返す。
+ *
+ * IPv6 では、1 つの契約に /64（約 1800 京個）のアドレスが割り当てられるのが一般的で、1 個ずつ数えると、
+ * アドレスを変えるだけでログイン制限を避けられる。そのため IPv6 は /64 の範囲をまとめて 1 つと数える。
+ * IPv4 と、IPv4 を IPv6 の形で書いたもの（::ffff:a.b.c.d）は、IPv4 のアドレス 1 個を 1 つと数える。
+ *
+ * @param string $ip IP アドレス。
+ * @return string
+ */
+function kashiwazaki_pattern_lock_ip_for_counting( $ip ) {
+	if ( false === strpos( $ip, ':' ) || ! function_exists( 'inet_pton' ) || ! function_exists( 'inet_ntop' ) ) {
+		return $ip;
+	}
+
+	$bin = @inet_pton( $ip );
+	if ( false === $bin || 16 !== strlen( $bin ) ) {
+		return $ip;
+	}
+
+	if ( substr( $bin, 0, 12 ) === "\0\0\0\0\0\0\0\0\0\0\xff\xff" ) {
+		return (string) inet_ntop( substr( $bin, 12 ) );
+	}
+
+	return inet_ntop( substr( $bin, 0, 8 ) . str_repeat( "\0", 8 ) ) . '/64';
+}
+
+/**
  * 失敗回数を数える transient のキーを返す。
  *
  * 「IPアドレス＋ユーザー名」の単位と、「IPアドレス」だけの単位の 2 つを持つ。
  * ユーザー名だけの単位にしないのは、他人のアカウントをわざと失敗させて
  * ログインできなくさせる嫌がらせ（アカウントロックアウト攻撃）を避けるため。
  *
- * @param string $username 入力されたユーザー名。
+ * @param string $username 入力されたユーザー名（メールアドレスも可）。
+ * @param bool   $as_typed 利用者を探さず、入力された文字のままのキーを返すとき true（1.0.1 までの数え方）。
  * @return array {
  *     @type string $user IPアドレス＋ユーザー名のキー。
  *     @type string $ip   IPアドレスのみのキー。
  * }
  */
-function kashiwazaki_pattern_lock_get_failure_keys( $username ) {
-	$ip   = kashiwazaki_pattern_lock_get_client_ip();
-	$user = strtolower( trim( (string) $username ) );
+function kashiwazaki_pattern_lock_get_failure_keys( $username, $as_typed = false ) {
+	$ip   = kashiwazaki_pattern_lock_ip_for_counting( kashiwazaki_pattern_lock_get_client_ip() );
+	$user = trim( (string) $username );
+
+	// ユーザー名でもメールアドレスでもログインできるので、同じ人の失敗は、どちらで入れても 1 つに数える。
+	$found = $as_typed || '' === $user ? false : get_user_by( 'login', $user );
+	if ( ! $as_typed && ! $found && is_email( $user ) ) {
+		$found = get_user_by( 'email', $user );
+	}
+	$user = strtolower( $found ? $found->user_login : $user );
 
 	return array(
 		'user' => KASHIWASAKI_PATTERN_LOCK_TRANSIENT_PREFIX . md5( $ip . '|' . $user ),
@@ -639,6 +696,7 @@ function kashiwazaki_pattern_lock_record_failure( $username ) {
  * @return array {
  *     @type bool $locked  制限中かどうか。
  *     @type int  $minutes 解除までの残り時間（分）。制限中でなければ 0。
+ *     @type int  $remaining あと何回失敗すると制限されるか。制限中なら 0。
  * }
  */
 function kashiwazaki_pattern_lock_get_lock_status( $username ) {
@@ -650,9 +708,14 @@ function kashiwazaki_pattern_lock_get_lock_status( $username ) {
 	$now        = time();
 
 	$status = array(
-		'locked'  => false,
-		'minutes' => 0,
+		'locked'    => false,
+		'minutes'   => 0,
+		'remaining' => min( $thresholds ),
 	);
+
+	// 1.0.1 までは、入力された文字のまま数えていた。更新の前にかかった制限が、期限の前に外れないように、それも見る。
+	$keys['typed']       = kashiwazaki_pattern_lock_get_failure_keys( $username, true )['user'];
+	$thresholds['typed'] = $thresholds['user'];
 
 	$placeholders = implode( ',', array_fill( 0, count( $keys ), '%s' ) );
 
@@ -674,6 +737,8 @@ function kashiwazaki_pattern_lock_get_lock_status( $username ) {
 			continue;
 		}
 
+		$status['remaining'] = min( $status['remaining'], max( 0, $thresholds[ $type ] - (int) $row->attempt_count ) );
+
 		if ( (int) $row->attempt_count >= $thresholds[ $type ] ) {
 			$minutes           = (int) ceil( ( (int) $row->expires - $now ) / MINUTE_IN_SECONDS );
 			$status['locked']  = true;
@@ -685,7 +750,7 @@ function kashiwazaki_pattern_lock_get_lock_status( $username ) {
 }
 
 /**
- * ログインに成功したとき、その IP アドレス＋ユーザー名の失敗回数を消す。
+ * ログインに成功したとき、その IP アドレス＋ユーザー名（メールアドレスで入れた分も含む）の失敗回数を消す。
  *
  * IP アドレスのみの回数は消さない（別アカウントで 1 回成功するだけで
  * 全体の制限を解除できてしまうのを防ぐため）。
@@ -698,6 +763,63 @@ function kashiwazaki_pattern_lock_clear_failures( $username ) {
 
 	$keys = kashiwazaki_pattern_lock_get_failure_keys( $username );
 
-	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
-	$wpdb->delete( kashiwazaki_pattern_lock_get_attempt_table(), array( 'attempt_key' => $keys['user'] ) );
+	foreach ( array_unique( array( $keys['user'], kashiwazaki_pattern_lock_get_failure_keys( $username, true )['user'] ) ) as $key ) {
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching
+		$wpdb->delete( kashiwazaki_pattern_lock_get_attempt_table(), array( 'attempt_key' => $key ) );
+	}
+}
+
+/**
+ * いま有効な失敗の記録の件数を返す（管理画面の表示用）。
+ *
+ * @return array {
+ *     @type int $locked  ログインが制限されている件数。
+ *     @type int $records 期限が切れていない失敗の記録の件数（制限中を含む）。
+ * }
+ */
+function kashiwazaki_pattern_lock_count_records() {
+	global $wpdb;
+
+	if ( ! kashiwazaki_pattern_lock_table_exists() ) {
+		return array( 'locked' => 0, 'records' => 0 );
+	}
+
+	$thresholds = kashiwazaki_pattern_lock_get_failure_thresholds();
+	$table      = kashiwazaki_pattern_lock_get_attempt_table();
+	$ip_prefix  = KASHIWASAKI_PATTERN_LOCK_TRANSIENT_PREFIX . 'ip_';
+	$result     = array( 'locked' => 0, 'records' => 0 );
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	$row = $wpdb->get_row(
+		$wpdb->prepare(
+			"SELECT COUNT(*) AS records,
+			   SUM(CASE WHEN attempt_count >= (CASE WHEN attempt_key LIKE %s THEN %d ELSE %d END) THEN 1 ELSE 0 END) AS locked
+			 FROM {$table} WHERE expires > %d",
+			$wpdb->esc_like( $ip_prefix ) . '%',
+			$thresholds['ip'],
+			$thresholds['user'],
+			time()
+		)
+	);
+
+	if ( $row ) {
+		$result['records'] = (int) $row->records;
+		$result['locked']  = (int) $row->locked;
+	}
+
+	return $result;
+}
+
+/**
+ * 失敗の記録をすべて消す（ログイン制限もすべて解ける）。
+ *
+ * @return bool 消せたら true。
+ */
+function kashiwazaki_pattern_lock_clear_all_failures() {
+	global $wpdb;
+
+	$table = kashiwazaki_pattern_lock_get_attempt_table();
+
+	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.DirectDatabaseQuery.NoCaching, WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+	return false !== $wpdb->query( "DELETE FROM {$table}" );
 }

@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>更新・停止・削除 - Kashiwazaki Pattern Lock マニュアル</title>
+    <meta name="description" content="プラグインを新しくするとき、止めるとき、消すときに、何が残って何が消えるかを説明します。">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Kashiwazaki Pattern Lock</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+        </div>
+        <ul>
+            <li class="section-label">はじめに</li>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="setup.html">インストール</a></li>
+            <li><a href="admin-initial.html">最初のパターンを決める</a></li>
+            <li><a href="check.html">設定した後に確かめる</a></li>
+            <li class="section-label">ログインする</li>
+            <li><a href="login.html">ログイン画面の使い方</a></li>
+            <li><a href="login-mobile.html">パターンの入力のしかた</a></li>
+            <li><a href="pattern-rules.html">パターンの決まりと選び方</a></li>
+            <li><a href="login-errors.html">ログインに失敗したとき</a></li>
+            <li class="section-label">管理画面</li>
+            <li><a href="admin.html">管理画面の見方</a></li>
+            <li><a href="change.html">パターンの変更</a></li>
+            <li><a href="clear.html">パターンの解除</a></li>
+            <li><a href="limits.html">ログイン制限の設定</a></li>
+            <li><a href="unlock.html">いまの制限と解除</a></li>
+            <li><a href="cloudflare.html">Cloudflare を使っているサイト</a></li>
+            <li class="section-label">もっと知る</li>
+            <li><a href="scope.html">パターンが必要な場所</a></li>
+            <li><a href="examples.html">目的別の使い方の例</a></li>
+            <li class="section-label">困ったとき</li>
+            <li><a href="recovery.html">パターンを忘れたとき</a></li>
+            <li><a href="maintenance.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>更新・停止・削除</h1>
+        
+        <p class="lead">プラグインを新しくするとき、止めるとき、消すときに、何が残って何が消えるかを説明します。</p>
+
+        <figure class="infographic"><img src="images/infographics/maintenance.png" alt="パターンが消えるのは、削除したときだけです" class="lightbox-trigger"><figcaption>パターンが消えるのは、削除したときだけです</figcaption></figure>
+        <section><h2>残るもの・消えるもの</h2>
+        <table><thead><tr><th>すること</th><th>パターン</th><th>回数と時間の設定</th><th>ログインのしかた</th></tr></thead><tbody><tr><td>更新</td><td>残る</td><td>残る</td><td>変わらない</td></tr><tr><td>停止</td><td>残る</td><td>残る</td><td>パターンが要らなくなる</td></tr><tr><td>削除</td><td><strong>消える</strong></td><td><strong>消える</strong></td><td>パターンが要らなくなる</td></tr><tr><td>パターンの解除</td><td><strong>消える</strong></td><td>残る</td><td>パターンが要らなくなる</td></tr></tbody></table>
+        </section>
+        <section><h2>更新する</h2>
+        <div class="step"><div class="step-number">1</div><div class="step-content"><p>新しい ZIP ファイルを用意します。</p></div></div>
+        <div class="step"><div class="step-number">2</div><div class="step-content"><p>「プラグイン」→「プラグインを追加」→「プラグインのアップロード」で、ZIP ファイルを選んで「今すぐインストール」を押します。</p><figure class="screenshot"><img src="images/screenshots/01-upload.png" alt="ZIP ファイルを選ぶ画面" class="lightbox-trigger"><figcaption>ZIP ファイルを選ぶ画面</figcaption></figure></div></div>
+        <div class="step"><div class="step-number">3</div><div class="step-content"><p>「アップロードしたもので現在のものを置き換える」を押します。</p></div></div>
+        <div class="step"><div class="step-number">4</div><div class="step-content"><p>シークレットウィンドウで、ログインできることを確かめます。</p></div></div><p>パターンの決め直しは要りません。</p>
+        </section>
+        <section><h2>いまの版を調べる</h2><p>「プラグイン」の画面の、説明の下に「バージョン」が出ています。</p><figure class="screenshot"><img src="images/screenshots/26-plugin-row-set.png" alt="版の番号は、説明の下にあります" class="lightbox-trigger"><figcaption>版の番号は、説明の下にあります</figcaption></figure>
+        </section>
+        <section><h2>停止する</h2>
+        <div class="step"><div class="step-number">1</div><div class="step-content"><p>「プラグイン」の画面を開きます。</p></div></div>
+        <div class="step"><div class="step-number">2</div><div class="step-content"><p>「Kashiwazaki Pattern Lock」の「無効化」を押します。</p><figure class="screenshot"><img src="images/screenshots/87-deactivated.png" alt="停止した直後の画面" class="lightbox-trigger"><figcaption>停止した直後の画面</figcaption></figure></div></div>
+        <div class="step"><div class="step-number">3</div><div class="step-content"><p>ログイン画面から 9 つの点が消えます。</p><figure class="screenshot" style="max-width:420px"><img src="images/screenshots/88-login-plain.png" alt="停止したあとのログイン画面" class="lightbox-trigger"><figcaption>停止したあとのログイン画面</figcaption></figure></div></div><p>もう一度「有効化」を押すと、前と同じパターンで動き始めます。使う人がパターンを覚えているかを、先に確かめてください。</p>
+        </section>
+        <section><h2>削除する</h2>
+        <div class="step"><div class="step-number">1</div><div class="step-content"><p>先に「無効化」を押します。</p></div></div>
+        <div class="step"><div class="step-number">2</div><div class="step-content"><p>「削除」を押し、確かめの窓で「OK」を押します。</p><figure class="screenshot"><img src="images/screenshots/82-recovery-inactive.png" alt="停止すると「削除」が出ます" class="lightbox-trigger"><figcaption>停止すると「削除」が出ます</figcaption></figure></div></div><p>パターン、回数と時間の設定、失敗の記録がすべて消えます。元には戻せません。</p>
+        </section>
+        <div class="callout callout-warning">
+        <div class="callout-title">フォルダだけを消さないでください</div><p>サーバーでフォルダを消しただけでは、パターンの設定が残ります。あとで入れ直すと、前のパターンがまた求められます。使うのをやめるときは、「プラグイン」の画面から削除してください。</p></div>
+        <section><h2>サイトを引っ越したとき</h2><p>データベースごと移すと、パターンも一緒に移ります。引っ越した先でも同じパターンでログインします。</p>
+        </section>
+
+        <nav class="page-nav">
+            <a href="recovery.html" class="prev">&laquo; パターンを忘れたとき</a>
+            <a href="troubleshooting.html" class="next">困ったとき &raquo;</a>
+        </nav>
+
+        <footer class="manual-footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛 (Tsuyoshi Kashiwazaki)</a></p>
+            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.2 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
+        </footer>
+    </main>
+
+    <div class="lightbox"></div>
+    <script src="js/manual.js"></script>
+</body>
+</html>

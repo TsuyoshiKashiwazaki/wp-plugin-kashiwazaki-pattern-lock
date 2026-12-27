@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>目的別の使い方の例 - Kashiwazaki Pattern Lock マニュアル</title>
+    <meta name="description" content="よくある場面ごとに、おすすめの設定と進め方をまとめました。">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Kashiwazaki Pattern Lock</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+        </div>
+        <ul>
+            <li class="section-label">はじめに</li>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="setup.html">インストール</a></li>
+            <li><a href="admin-initial.html">最初のパターンを決める</a></li>
+            <li><a href="check.html">設定した後に確かめる</a></li>
+            <li class="section-label">ログインする</li>
+            <li><a href="login.html">ログイン画面の使い方</a></li>
+            <li><a href="login-mobile.html">パターンの入力のしかた</a></li>
+            <li><a href="pattern-rules.html">パターンの決まりと選び方</a></li>
+            <li><a href="login-errors.html">ログインに失敗したとき</a></li>
+            <li class="section-label">管理画面</li>
+            <li><a href="admin.html">管理画面の見方</a></li>
+            <li><a href="change.html">パターンの変更</a></li>
+            <li><a href="clear.html">パターンの解除</a></li>
+            <li><a href="limits.html">ログイン制限の設定</a></li>
+            <li><a href="unlock.html">いまの制限と解除</a></li>
+            <li><a href="cloudflare.html">Cloudflare を使っているサイト</a></li>
+            <li class="section-label">もっと知る</li>
+            <li><a href="scope.html">パターンが必要な場所</a></li>
+            <li><a href="examples.html">目的別の使い方の例</a></li>
+            <li class="section-label">困ったとき</li>
+            <li><a href="recovery.html">パターンを忘れたとき</a></li>
+            <li><a href="maintenance.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>目的別の使い方の例</h1>
+        
+        <p class="lead">よくある場面ごとに、おすすめの設定と進め方をまとめました。</p>
+
+        <figure class="infographic"><img src="images/infographics/examples.png" alt="4 つの場面" class="lightbox-trigger"><figcaption>4 つの場面</figcaption></figure>
+        <section><h2>1 人でサイトを運営している</h2><ul><li>点の数は 6 点以上にします。</li><li>回数と時間は、最初の設定（5 回・15 分）のままで十分です。</li><li>忘れたときに助けてくれる人がいないので、FTP やファイルマネージャーに入れることを先に確かめます。</li></ul><figure class="screenshot" style="max-width:360px"><img src="images/screenshots/44-ex-6.png" alt="6 点の例。このまま使わず、自分の形にしてください" class="lightbox-trigger"><figcaption>6 点の例。このまま使わず、自分の形にしてください</figcaption></figure>
+        </section>
+        <section><h2>数人で更新している</h2><ul><li>全員が同じパターンを使います。新しい人には、口頭か電話で伝えます。</li><li>だれかが抜けたら、パターンを変えて全員に知らせます。</li><li>間違いが多いときは、回数を 10 回に増やします。</li></ul><figure class="screenshot"><img src="images/screenshots/85-ex-relaxed.png" alt="間違えやすい人が多いときの例。10 回・15 分" class="lightbox-trigger"><figcaption>間違えやすい人が多いときの例。10 回・15 分</figcaption></figure>
+        </section>
+        <section><h2>外部の人に一時的に入ってもらう</h2>
+        <div class="step"><div class="step-number">1</div><div class="step-content"><p>その人の利用者を、必要な権限だけで作ります。</p></div></div>
+        <div class="step"><div class="step-number">2</div><div class="step-content"><p>いまのパターンとは別の、一時的なパターンに変えます。使っている全員にも知らせます。</p></div></div>
+        <div class="step"><div class="step-number">3</div><div class="step-content"><p>作業が終わったら、利用者を消し、パターンをもう一度変えます。</p></div></div><figure class="screenshot"><img src="images/screenshots/20-change-filled.png" alt="パターンを変えているところ" class="lightbox-trigger"><figcaption>パターンを変えているところ</figcaption></figure>
+        </section>
+        <section><h2>しつこくログインを試されている</h2><ul><li>点の数を 7 点以上に増やします。</li><li>回数を 3 回、時間を 60 分のように、きびしくします。</li><li>打ち間違いでも止まりやすくなるので、使う人に伝えておきます。</li></ul><figure class="screenshot"><img src="images/screenshots/86-ex-strict.png" alt="きびしくする例。3 回・60 分" class="lightbox-trigger"><figcaption>きびしくする例。3 回・60 分</figcaption></figure>
+        </section>
+        <section><h2>スマートフォンで更新している</h2><ul><li>親指が届きやすい形にします。</li><li>電車の中などでは、画面を見られないように気をつけます。</li><li>なぞりにくいときは、1 点ずつ押して入力します。</li></ul><figure class="screenshot" style="max-width:300px"><img src="images/screenshots/54-mobile-drawn.png" alt="スマートフォンでなぞり終わったところ" class="lightbox-trigger"><figcaption>スマートフォンでなぞり終わったところ</figcaption></figure>
+        </section>
+        <section><h2>しばらくパターンを使いたくない</h2><p>解除ではなく、プラグインの停止を使います。もう一度有効にすれば、前と同じパターンで始められます。</p><figure class="screenshot"><img src="images/screenshots/87-deactivated.png" alt="停止したところ" class="lightbox-trigger"><figcaption>停止したところ</figcaption></figure>
+        </section>
+
+        <nav class="page-nav">
+            <a href="scope.html" class="prev">&laquo; パターンが必要な場所</a>
+            <a href="recovery.html" class="next">パターンを忘れたとき &raquo;</a>
+        </nav>
+
+        <footer class="manual-footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛 (Tsuyoshi Kashiwazaki)</a></p>
+            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.2 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
+        </footer>
+    </main>
+
+    <div class="lightbox"></div>
+    <script src="js/manual.js"></script>
+</body>
+</html>

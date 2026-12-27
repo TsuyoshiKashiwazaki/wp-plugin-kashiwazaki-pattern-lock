@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>用語集 - Kashiwazaki Pattern Lock マニュアル</title>
+    <meta name="description" content="このマニュアルと画面に出てくる言葉の説明です。">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,95 +12,62 @@
     <nav class="sidebar">
         <div class="sidebar-header">
             <h2 style="color:#fff;">Kashiwazaki Pattern Lock</h2>
-            <span class="version">v1.0.1</span>
-            <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
         </div>
         <ul>
+            <li class="section-label">はじめに</li>
             <li><a href="index.html">概要</a></li>
-            <li><a href="setup.html">インストール・初期設定</a></li>
-            <li><a href="login.html">ログイン画面のパターン入力</a></li>
-            <li><a href="admin-initial.html">管理画面：初期設定</a></li>
-            <li><a href="admin.html">管理画面：設定済み</a></li>
-            <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+            <li><a href="setup.html">インストール</a></li>
+            <li><a href="admin-initial.html">最初のパターンを決める</a></li>
+            <li><a href="check.html">設定した後に確かめる</a></li>
+            <li class="section-label">ログインする</li>
+            <li><a href="login.html">ログイン画面の使い方</a></li>
+            <li><a href="login-mobile.html">パターンの入力のしかた</a></li>
+            <li><a href="pattern-rules.html">パターンの決まりと選び方</a></li>
+            <li><a href="login-errors.html">ログインに失敗したとき</a></li>
+            <li class="section-label">管理画面</li>
+            <li><a href="admin.html">管理画面の見方</a></li>
+            <li><a href="change.html">パターンの変更</a></li>
+            <li><a href="clear.html">パターンの解除</a></li>
+            <li><a href="limits.html">ログイン制限の設定</a></li>
+            <li><a href="unlock.html">いまの制限と解除</a></li>
+            <li><a href="cloudflare.html">Cloudflare を使っているサイト</a></li>
+            <li class="section-label">もっと知る</li>
+            <li><a href="scope.html">パターンが必要な場所</a></li>
+            <li><a href="examples.html">目的別の使い方の例</a></li>
+            <li class="section-label">困ったとき</li>
+            <li><a href="recovery.html">パターンを忘れたとき</a></li>
+            <li><a href="maintenance.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
             <li><a href="glossary.html">用語集</a></li>
         </ul>
     </nav>
 
     <main class="content">
         <h1>用語集</h1>
-        <p class="lead">このマニュアルに出てくる言葉の意味をまとめました。</p>
+        
+        <p class="lead">このマニュアルと画面に出てくる言葉の説明です。</p>
 
-        <figure class="infographic">
-            <img src="images/infographics/glossary.png" alt="用語の関係">
-            <figcaption>図: パターン・ログイン制限・標準ログイン画面の関係</figcaption>
-        </figure>
-
-        <section>
-            <h2>あ行</h2>
-            <dl>
-                <dt>アプリケーションパスワード</dt>
-                <dd>WordPress の「プロフィール」画面で発行できる、アプリ専用のパスワードです。このパターンの対象外で、これまでどおりアプリから接続できます。</dd>
-            </dl>
+        <figure class="infographic"><img src="images/infographics/glossary.png" alt="よく出てくる言葉" class="lightbox-trigger"><figcaption>よく出てくる言葉</figcaption></figure>
+        <section><h2>パターンの言葉</h2>
+        <table><thead><tr><th>言葉</th><th>意味</th></tr></thead><tbody><tr><td>パターン</td><td>9 つの点を、決めた順番でなぞるもの。パスワードに足して使います。</td></tr><tr><td>点</td><td>入力欄に並ぶ 9 つの丸。左上から右へ、1 から 9 の番号が付いています。</td></tr><tr><td>サイト共通パターン</td><td>サイトに 1 つだけのパターン。全員が同じものを使います。</td></tr><tr><td>確認用パターン</td><td>間違いを防ぐために、もう一度なぞるパターン。</td></tr><tr><td>初期設定</td><td>最初のパターンを決める画面。</td></tr><tr><td>解除</td><td>決めたパターンを消して、使うのをやめること。</td></tr></tbody></table>
         </section>
-
-        <section>
-            <h2>か行</h2>
-            <dl>
-                <dt>管理画面</dt>
-                <dd>WordPress にログインしたあとに使う、投稿や設定を行う画面です。このマニュアルでは、パターンの設定を行う画面を指します。</dd>
-                <dt>プラグインの無効化</dt>
-                <dd>プラグインを無効にすると、パターン入力欄が消えて標準のログインに戻ります。パターンを忘れたときの復旧方法として使います。ログイン済みの利用者がログアウトされるわけではありません。</dd>
-            </dl>
+        <section><h2>ログイン制限の言葉</h2>
+        <table><thead><tr><th>言葉</th><th>意味</th></tr></thead><tbody><tr><td>ログイン制限</td><td>間違いが続いた相手のログインを、しばらく止めるしくみ。</td></tr><tr><td>失敗の上限回数</td><td>何回の失敗で止めるか。</td></tr><tr><td>制限する時間</td><td>何分止めるか。</td></tr><tr><td>失敗の記録</td><td>だれが、どこから、何回間違えたかの数。決めた時間が過ぎると使われなくなります。</td></tr><tr><td>IP アドレス</td><td>インターネットにつながる機器や回線に付く番号。同じ家や会社の人は、同じ番号になることがあります。</td></tr></tbody></table>
         </section>
-
-        <section>
-            <h2>さ行</h2>
-            <dl>
-                <dt>サイト共通パターン</dt>
-                <dd>このサイトのすべての利用者が使う、1つのパターンです。ユーザーごとに変えることはできません。</dd>
-                <dt>状態の表示</dt>
-                <dd>パターン欄の下に出る「未入力」「選択中：N点」「入力済み：N点」の表示です。入力の進み具合が分かります。</dd>
-            </dl>
-        </section>
-
-        <section>
-            <h2>た行</h2>
-            <dl>
-                <dt>追加のパターン認証</dt>
-                <dd>パスワードに加えて、サイト共通のパターンを確認する仕組みです。パスワードとパターンはどちらも記憶する情報で、所有物や生体情報を確かめるものではありません。</dd>
-            </dl>
-        </section>
-
-        <section>
-            <h2>は行</h2>
-            <dl>
-                <dt>パターン</dt>
-                <dd>9つの点を、決まった順番でなぞった形のことです。このプラグインでは、4点以上を使います。</dd>
-                <dt>パターンロック</dt>
-                <dd>スマートフォンの画面ロックなどで使われる、点をなぞって解除する方式のことです。このプラグインは同じ方式を WordPress のログインに使います。</dd>
-                <dt>標準ログイン画面</dt>
-                <dd>WordPress にもともと備わっているログイン画面です。ユーザー名（またはメールアドレス）とパスワードを入力します。このプラグインは、ここにパターン欄を追加します。</dd>
-            </dl>
-        </section>
-
-        <section>
-            <h2>ら行</h2>
-            <dl>
-                <dt>ログイン制限</dt>
-                <dd>認証の失敗が続いたときに、一定時間ログインを受け付けない仕組みです。回数と時間は管理画面で変えられます。</dd>
-                <dt>ログイン状態（Cookie）</dt>
-                <dd>一度ログインすると、しばらくの間はログインしたままになります。この状態はパターンの対象外で、すでにログインしている利用者はそのまま操作できます。</dd>
-            </dl>
+        <section><h2>サイトの言葉</h2>
+        <table><thead><tr><th>言葉</th><th>意味</th></tr></thead><tbody><tr><td>管理者</td><td>サイトの設定をすべて変えられる人。</td></tr><tr><td>有効化・無効化</td><td>プラグインを動かす・止めること。</td></tr><tr><td>シークレットウィンドウ</td><td>ログインの記録を使わずに開く、ブラウザの窓。プライベートウィンドウとも呼びます。</td></tr><tr><td>FTP・ファイルマネージャー</td><td>サーバーにあるサイトのファイルを、見たり変えたりする道具。</td></tr><tr><td>Cloudflare</td><td>サイトと訪問者の間に入って、表示を速くしたり守ったりするサービス。</td></tr><tr><td>CDN・リバースプロキシ</td><td>訪問者とサイトの間に入って、通信を中継するしくみ。Cloudflare もその 1 つです。</td></tr><tr><td>アプリケーションパスワード</td><td>アプリや外部のサービスからつなぐための、専用のパスワード。</td></tr><tr><td>REST API・XML-RPC</td><td>アプリや外部のサービスが、WordPress とやり取りするための入り口。</td></tr><tr><td>JavaScript</td><td>ブラウザの中で動くしくみ。点をなぞる入力に使います。</td></tr></tbody></table>
         </section>
 
         <nav class="page-nav">
-            <a href="troubleshooting.html" class="prev">&laquo; トラブルシューティング</a>
+            <a href="troubleshooting.html" class="prev">&laquo; 困ったとき</a>
             <span></span>
         </nav>
 
         <footer class="manual-footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛 (Tsuyoshi Kashiwazaki)</a></p>
-            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.1 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
+            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.2 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
         </footer>
     </main>
 

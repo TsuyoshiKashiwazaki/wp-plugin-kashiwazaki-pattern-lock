@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>パターンを忘れたとき - Kashiwazaki Pattern Lock マニュアル</title>
+    <meta name="description" content="パターンを忘れると、管理者もログインできません。サーバーのファイルを触って、いったんプラグインを止めます。">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Kashiwazaki Pattern Lock</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+        </div>
+        <ul>
+            <li class="section-label">はじめに</li>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="setup.html">インストール</a></li>
+            <li><a href="admin-initial.html">最初のパターンを決める</a></li>
+            <li><a href="check.html">設定した後に確かめる</a></li>
+            <li class="section-label">ログインする</li>
+            <li><a href="login.html">ログイン画面の使い方</a></li>
+            <li><a href="login-mobile.html">パターンの入力のしかた</a></li>
+            <li><a href="pattern-rules.html">パターンの決まりと選び方</a></li>
+            <li><a href="login-errors.html">ログインに失敗したとき</a></li>
+            <li class="section-label">管理画面</li>
+            <li><a href="admin.html">管理画面の見方</a></li>
+            <li><a href="change.html">パターンの変更</a></li>
+            <li><a href="clear.html">パターンの解除</a></li>
+            <li><a href="limits.html">ログイン制限の設定</a></li>
+            <li><a href="unlock.html">いまの制限と解除</a></li>
+            <li><a href="cloudflare.html">Cloudflare を使っているサイト</a></li>
+            <li class="section-label">もっと知る</li>
+            <li><a href="scope.html">パターンが必要な場所</a></li>
+            <li><a href="examples.html">目的別の使い方の例</a></li>
+            <li class="section-label">困ったとき</li>
+            <li><a href="recovery.html">パターンを忘れたとき</a></li>
+            <li><a href="maintenance.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>パターンを忘れたとき</h1>
+        
+        <p class="lead">パターンを忘れると、管理者もログインできません。サーバーのファイルを触って、いったんプラグインを止めます。</p>
+
+        <figure class="infographic"><img src="images/infographics/recovery.png" alt="忘れたときの戻し方のおおまかな流れ" class="lightbox-trigger"><figcaption>おおまかな流れです。ログインしたあと、名前を戻す前に「プラグイン」の画面を開きます。くわしくは下の手順を見てください</figcaption></figure>
+        <section><h2>先に試すこと</h2><ul><li>ほかの人に聞きます。パターンは全員同じです。</li><li>ログインしたままのブラウザや端末がないかを探します。あれば、そこからパターンを変えられます。</li></ul>
+        </section>
+        <section><h2>用意するもの</h2><p>サイトのファイルを触れる方法が 1 つ要ります。レンタルサーバーの「ファイルマネージャー」か、FTP のソフトです。入り方が分からないときは、サーバーの会社の案内を見るか、サイトを作った人に頼んでください。</p>
+        </section>
+        <section><h2>手順</h2>
+        <div class="step"><div class="step-number">1</div><div class="step-content"><p>サイトのファイルの中の <strong>wp-content/plugins/</strong> を開き、<strong>wp-plugin-kashiwazaki-pattern-lock</strong> フォルダの名前を変えます。後ろに <strong>.disabled</strong> を足すだけで構いません。</p><p>フォルダは消さないでください。中のファイルも触りません。</p></div></div>
+        <div class="step"><div class="step-number">2</div><div class="step-content"><p>ログイン画面を開きます。9 つの点が消え、ユーザー名とパスワードだけでログインできます。</p><figure class="screenshot" style="max-width:420px"><img src="images/screenshots/80-recovery-login.png" alt="点が消えたログイン画面" class="lightbox-trigger"><figcaption>点が消えたログイン画面</figcaption></figure></div></div>
+        <div class="step"><div class="step-number">3</div><div class="step-content"><p>「プラグイン」の画面を開きます。「プラグインファイルが存在しません」という赤い文が出ます。これは予定どおりの表示で、プラグインが止まったことを知らせています。</p><figure class="screenshot"><img src="images/screenshots/81-recovery-deactivated.png" alt="「プラグイン」の画面に出る文" class="lightbox-trigger"><figcaption>「プラグイン」の画面に出る文</figcaption></figure></div></div>
+        <div class="step"><div class="step-number">4</div><div class="step-content"><p>フォルダの名前を元に戻し、「プラグイン」の画面を開き直します。「Kashiwazaki Pattern Lock」の「有効化」を押します。</p><figure class="screenshot"><img src="images/screenshots/82-recovery-inactive.png" alt="名前を戻したあと。「有効化」が出ます" class="lightbox-trigger"><figcaption>名前を戻したあと。「有効化」が出ます</figcaption></figure></div></div>
+        <div class="step"><div class="step-number">5</div><div class="step-content"><p>前のパターンが残っているので、このままログアウトすると、また入れなくなります。すぐに「パターンを変更する」を押します。</p><figure class="screenshot"><img src="images/screenshots/83-recovery-back.png" alt="有効にした直後の画面" class="lightbox-trigger"><figcaption>有効にした直後の画面</figcaption></figure></div></div>
+        <div class="step"><div class="step-number">6</div><div class="step-content"><p>新しいパターンを 2 回なぞって保存します。</p><figure class="screenshot"><img src="images/screenshots/20-change-filled.png" alt="新しいパターンを決めるところ" class="lightbox-trigger"><figcaption>新しいパターンを決めるところ</figcaption></figure></div></div>
+        <div class="step"><div class="step-number">7</div><div class="step-content"><p>シークレットウィンドウで、ログインできることを確かめます（<a href="check.html">設定した後に確かめる</a>）。</p></div></div>
+        </section>
+        <div class="callout callout-warning">
+        <div class="callout-title">「プラグイン」の画面を開く前に名前を戻さないでください</div><p>開く前に戻すと、プラグインは止まらず、またパターンを求められます。</p></div>
+        <section><h2>パターンを使うのをやめるとき</h2><p>手順 5 の画面で「パターン設定を解除」を押すと、パターンは消えます。</p>
+        </section>
+        <section><h2>うまくいかないとき</h2>
+        <table><thead><tr><th>ようす</th><th>することは</th></tr></thead><tbody><tr><td>名前を変えても 9 つの点が出る</td><td>ブラウザで画面を読み込み直します。それでも出るときは、別のサイトのフォルダを触っていないかを確かめます。</td></tr><tr><td>名前を変えられない</td><td>サーバーの会社の案内で、ファイルを変える権限を確かめます。</td></tr><tr><td>パスワードも忘れた</td><td>点が消えたログイン画面で「パスワードをお忘れですか ?」を押し、メールで再設定します。</td></tr><tr><td>「ログインを制限しています。」と出る</td><td>名前を変えたあとなら、制限も止まっています。画面を読み込み直してください。前の失敗の記録は、手順 6 で新しいパターンを保存すると消えます。</td></tr></tbody></table>
+        </section>
+        <section><h2>管理画面でも読めます</h2><p>同じ手順が「使い方・困ったとき」のタブにもあります。ログインできなくなると開けないので、このページの URL を控えておくと安心です。</p><figure class="screenshot"><img src="images/screenshots/76-help-recovery.png" alt="管理画面にある、戻し方の説明" class="lightbox-trigger"><figcaption>管理画面にある、戻し方の説明</figcaption></figure>
+        </section>
+
+        <nav class="page-nav">
+            <a href="examples.html" class="prev">&laquo; 目的別の使い方の例</a>
+            <a href="maintenance.html" class="next">更新・停止・削除 &raquo;</a>
+        </nav>
+
+        <footer class="manual-footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛 (Tsuyoshi Kashiwazaki)</a></p>
+            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.2 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
+        </footer>
+    </main>
+
+    <div class="lightbox"></div>
+    <script src="js/manual.js"></script>
+</body>
+</html>

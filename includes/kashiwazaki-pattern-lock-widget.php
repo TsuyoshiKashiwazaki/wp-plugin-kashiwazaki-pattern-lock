@@ -24,6 +24,7 @@ if ( ! defined( 'ABSPATH' ) ) {
  *     @type string $description  補足説明。空なら出さない。
  *     @type string $class        追加の CSS クラス。
  *     @type bool   $show_clear   クリアボタンを出すか。
+ *     @type string $match        同じパターンかどうかを比べる相手のウィジェットの id（確認用の入力欄）。空なら比べない。
  * }
  * @return void
  */
@@ -37,6 +38,7 @@ function kashiwazaki_pattern_lock_render_widget( $args = array() ) {
 			'description' => '',
 			'class'       => '',
 			'show_clear'  => true,
+			'match'       => '',
 		)
 	);
 
@@ -72,6 +74,11 @@ function kashiwazaki_pattern_lock_render_widget( $args = array() ) {
 		data-kashiwazaki-pattern-lock-complete-label="<?php echo esc_attr( $complete_label ); ?>"
 		data-kashiwazaki-pattern-lock-empty-error="<?php echo esc_attr( $empty_error ); ?>"
 		data-kashiwazaki-pattern-lock-short-error="<?php echo esc_attr( $short_error ); ?>"
+		<?php if ( '' !== $args['match'] ) : ?>
+			data-kashiwazaki-pattern-lock-match="<?php echo esc_attr( sanitize_html_class( $args['match'] ) ); ?>"
+			data-kashiwazaki-pattern-lock-match-label="<?php echo esc_attr( __( '一致しました：%2$d点', KASHIWASAKI_PATTERN_LOCK_TEXTDOMAIN ) ); ?>"
+			data-kashiwazaki-pattern-lock-match-error="<?php echo esc_attr( __( '1 のパターンと違います。同じ順番でもう一度なぞってください。', KASHIWASAKI_PATTERN_LOCK_TEXTDOMAIN ) ); ?>"
+		<?php endif; ?>
 	>
 		<div class="kashiwazaki-pattern-lock__heading">
 			<span class="kashiwazaki-pattern-lock__label" id="<?php echo esc_attr( $label_id ); ?>"><?php echo esc_html( $args['label'] ); ?></span>

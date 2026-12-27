@@ -74,6 +74,9 @@
 		this.completeLabel = root.getAttribute('data-kashiwazaki-pattern-lock-complete-label') || '%1$s';
 		this.emptyError = root.getAttribute('data-kashiwazaki-pattern-lock-empty-error') || '';
 		this.shortError = root.getAttribute('data-kashiwazaki-pattern-lock-short-error') || '';
+		this.matchId = root.getAttribute('data-kashiwazaki-pattern-lock-match') || '';
+		this.matchLabel = root.getAttribute('data-kashiwazaki-pattern-lock-match-label') || '';
+		this.matchError = root.getAttribute('data-kashiwazaki-pattern-lock-match-error') || '';
 		this.form = root.closest ? root.closest('form') : null;
 
 		this.dots = [];
@@ -88,6 +91,10 @@
 		this.pointerActive = false;
 		this.pointerId = null;
 		this.pointerPosition = null;
+		// いまの一筆で最初に押した点と、ほかの点までなぞったか。前の入力が「なぞり」で終わっていたか。
+		this.strokeStart = 0;
+		this.strokeDragged = false;
+		this.endedByDrag = false;
 		this.errorMessage = '';
 
 		this.handlePointerDown = this.handlePointerDown.bind(this);
@@ -151,6 +158,11 @@
 			return;
 		}
 
+		// 2 本目の指は使わない（1 本目の入力を横取りして、線が途切れるため）。
+		if (event.isPrimary === false) {
+			return;
+		}
+
 		var number = this.getNumberFromTarget(event.target);
 		if (!number) {
 			return;
@@ -169,6 +181,15 @@
 
 		this.focusDot(this.getDot(number));
 		this.pointerPosition = this.toFramePoint(event.clientX, event.clientY);
+
+		// なぞり終えたあとにもう一度押したら、描き直しとして最初から始める。
+		// 1 点ずつ押して入力しているときは、続きとして足す。
+		if (this.endedByDrag) {
+			this.sequence = [];
+		}
+		this.endedByDrag = false;
+		this.strokeStart = number;
+		this.strokeDragged = false;
 		this.selectDot(number);
 	};
 
@@ -185,10 +206,24 @@
 		var number = this.getNumberFromTarget(element);
 
 		if (number) {
-			this.selectDot(number);
+			this.traceDot(number);
 		}
 
 		this.render();
+	};
+
+	/**
+	 * なぞっている途中で点に入ったときの処理。
+	 *
+	 * @param {number} number 点の番号。
+	 * @return {void}
+	 */
+	PatternWidget.prototype.traceDot = function (number) {
+		if (number !== this.strokeStart) {
+			this.strokeDragged = true;
+		}
+
+		this.selectDot(number);
 	};
 
 	PatternWidget.prototype.handlePointerUp = function (event) {
@@ -205,7 +240,7 @@
 			var element = document.elementFromPoint(event.clientX, event.clientY);
 			var number = this.getNumberFromTarget(element);
 			if (number) {
-				this.selectDot(number);
+				this.traceDot(number);
 			}
 		}
 
@@ -218,6 +253,7 @@
 		this.pointerActive = false;
 		this.pointerId = null;
 		this.pointerPosition = null;
+		this.endedByDrag = this.strokeDragged;
 		this.render();
 	};
 
@@ -266,6 +302,7 @@
 			case 'Enter':
 			case ' ':
 			case 'Spacebar':
+				this.endedByDrag = false;
 				this.selectDot(number);
 				break;
 			case 'Backspace':
@@ -341,6 +378,7 @@
 		}
 
 		this.sequence.pop();
+		this.endedByDrag = false;
 		this.update();
 	};
 
@@ -355,6 +393,7 @@
 		}
 
 		this.sequence = [];
+		this.endedByDrag = false;
 		this.update();
 	};
 
@@ -388,6 +427,31 @@
 
 		this.updateStatus();
 		this.render();
+
+		// 確認用の欄の「一致しました」を、1 つ目の欄の変更に合わせて直す。
+		var self = this;
+		widgets.forEach(function (widget) {
+			if (!widget.disabled && widget.matchId && widget.matchId === self.root.id && !widget.errorMessage) {
+				widget.updateStatus();
+			}
+		});
+	};
+
+	/**
+	 * 比べる相手（1 つ目の欄）と同じパターンか。比べる相手が無ければ true。
+	 *
+	 * @return {boolean}
+	 */
+	PatternWidget.prototype.isMatched = function () {
+		if (!this.matchId) {
+			return true;
+		}
+
+		var self = this;
+		return widgets.some(function (widget) {
+			return !widget.disabled && widget.root.id === self.matchId && widget.isValid() &&
+				widget.sequence.join(',') === self.sequence.join(',');
+		});
 	};
 
 	/**
@@ -432,6 +496,9 @@
 		}
 
 		var template = sequence.length >= this.minDots ? this.completeLabel : this.selectedLabel;
+		if (this.matchId && this.matchLabel && this.isValid() && this.isMatched()) {
+			template = this.matchLabel;
+		}
 
 		this.status.textContent = template
 			.replace('%1$s', sequence.join(SEPARATOR))
@@ -527,7 +594,7 @@
 	var widgets = [];
 
 	/**
-	 * フォームの送信前に、4点未満の入力をその場で止める。
+	 * フォームの送信前に、4点未満の入力と、確認用との不一致をその場で止める。
 	 *
 	 * サーバー側の検証は必ず行うが、点が足りないだけで往復させると
 	 * ログインの失敗回数が無駄に増えるため、画面側でも先に知らせる。
@@ -548,14 +615,23 @@
 			}
 
 			var invalid = null;
+			var message = '';
 
 			widgets.forEach(function (widget) {
 				if (widget.disabled || widget.form !== form) {
 					return;
 				}
 
-				if (!invalid && !widget.isValid()) {
+				if (invalid) {
+					return;
+				}
+
+				if (!widget.isValid()) {
 					invalid = widget;
+					message = widget.sequence.length === 0 ? widget.emptyError : widget.shortError;
+				} else if (!widget.isMatched()) {
+					invalid = widget;
+					message = widget.matchError;
 				}
 			});
 
@@ -564,7 +640,10 @@
 			}
 
 			event.preventDefault();
-			invalid.showError(invalid.sequence.length === 0 ? invalid.emptyError : invalid.shortError);
+			if (message === invalid.matchError && message) {
+				invalid.clear();
+			}
+			invalid.showError(message);
 
 			// クリック処理の後始末（フォーカス移動）に負けないよう、次の処理に回す。
 			window.setTimeout(function () {
@@ -587,6 +666,33 @@
 			widgets.push(widget);
 			bindForm(widget.form);
 		});
+
+		restoreUsername();
+	}
+
+	/**
+	 * パターンの誤りで戻ったログイン画面に、入力済みのユーザー名を戻す。
+	 *
+	 * @return {void}
+	 */
+	function restoreUsername() {
+		var holder = document.querySelector('[data-kashiwazaki-pattern-lock-username]');
+		var field = document.getElementById('user_login');
+		var name = holder ? holder.getAttribute('data-kashiwazaki-pattern-lock-username') : '';
+
+		if (!name || !field || field.value !== '') {
+			return;
+		}
+
+		field.value = name;
+
+		// WordPress が少し遅れてユーザー名の欄にカーソルを置くので、そのあとでパスワードの欄に移す。
+		window.setTimeout(function () {
+			var password = document.getElementById('user_pass');
+			if (password && (document.activeElement === field || document.activeElement === document.body)) {
+				password.focus();
+			}
+		}, 300);
 	}
 
 	function redraw() {

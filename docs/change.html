@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>パターンの変更 - Kashiwazaki Pattern Lock マニュアル</title>
+    <meta name="description" content="新しいパターンに変えます。使う人が替わったときや、だれかに見られたかもしれないときに行います。">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Kashiwazaki Pattern Lock</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+        </div>
+        <ul>
+            <li class="section-label">はじめに</li>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="setup.html">インストール</a></li>
+            <li><a href="admin-initial.html">最初のパターンを決める</a></li>
+            <li><a href="check.html">設定した後に確かめる</a></li>
+            <li class="section-label">ログインする</li>
+            <li><a href="login.html">ログイン画面の使い方</a></li>
+            <li><a href="login-mobile.html">パターンの入力のしかた</a></li>
+            <li><a href="pattern-rules.html">パターンの決まりと選び方</a></li>
+            <li><a href="login-errors.html">ログインに失敗したとき</a></li>
+            <li class="section-label">管理画面</li>
+            <li><a href="admin.html">管理画面の見方</a></li>
+            <li><a href="change.html">パターンの変更</a></li>
+            <li><a href="clear.html">パターンの解除</a></li>
+            <li><a href="limits.html">ログイン制限の設定</a></li>
+            <li><a href="unlock.html">いまの制限と解除</a></li>
+            <li><a href="cloudflare.html">Cloudflare を使っているサイト</a></li>
+            <li class="section-label">もっと知る</li>
+            <li><a href="scope.html">パターンが必要な場所</a></li>
+            <li><a href="examples.html">目的別の使い方の例</a></li>
+            <li class="section-label">困ったとき</li>
+            <li><a href="recovery.html">パターンを忘れたとき</a></li>
+            <li><a href="maintenance.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>パターンの変更</h1>
+        
+        <p class="lead">新しいパターンに変えます。使う人が替わったときや、だれかに見られたかもしれないときに行います。</p>
+
+        <figure class="infographic"><img src="images/infographics/change.png" alt="変えたら、使う人に知らせます" class="lightbox-trigger"><figcaption>変えたら、使う人に知らせます</figcaption></figure>
+        <section><h2>手順</h2>
+        <div class="step"><div class="step-number">1</div><div class="step-content"><p>「パターン」のタブの「パターンの変更」で、「パターンを変更する」を押します。</p><figure class="screenshot"><img src="images/screenshots/17-change-closed.png" alt="閉じているとき" class="lightbox-trigger"><figcaption>閉じているとき</figcaption></figure></div></div>
+        <div class="step"><div class="step-number">2</div><div class="step-content"><p>入力欄が 2 つ開きます。</p><figure class="screenshot"><img src="images/screenshots/19-change-open.png" alt="開いたとき" class="lightbox-trigger"><figcaption>開いたとき</figcaption></figure></div></div>
+        <div class="step"><div class="step-number">3</div><div class="step-content"><p>左に新しいパターン、右に同じパターンをもう一度なぞります。右の下に「一致しました」と出るのを確かめます。</p><figure class="screenshot"><img src="images/screenshots/20-change-filled.png" alt="2 つとも同じパターンになったところ" class="lightbox-trigger"><figcaption>2 つとも同じパターンになったところ</figcaption></figure></div></div>
+        <div class="step"><div class="step-number">4</div><div class="step-content"><p>「パターンを保存」を押します。緑の知らせが出たら完了です。</p><figure class="screenshot"><img src="images/screenshots/21-change-done.png" alt="変更できたときの知らせ" class="lightbox-trigger"><figcaption>変更できたときの知らせ</figcaption></figure></div></div>
+        <div class="step"><div class="step-number">5</div><div class="step-content"><p>ログアウトする前に、「<a href="check.html">設定した後に確かめる</a>」の手順で試します。</p></div></div>
+        </section>
+        <section><h2>変えるとどうなるか</h2><ul><li>保存した時から、ログイン画面では新しいパターンだけが使えます。</li><li>いまログインしている人は、そのまま作業を続けられます。次にログインするときから、新しいパターンが要ります。</li><li>全員の失敗の記録が消え、ログインを制限されている人もすぐに試せるようになります。消した記録は、元には戻せません。</li><li>前のパターンに戻したいときは、同じ手順で前のパターンをなぞり直します。</li></ul>
+        </section>
+        <section><h2>変えたほうがよいとき</h2><ul><li>サイトの仕事から離れた人がいる</li><li>なぞっているところを見られたかもしれない</li><li>メールやチャットに、パターンをそのまま書いてしまった</li><li>4 点・5 点のままになっている</li></ul>
+        </section>
+        <div class="callout callout-note">
+        <div class="callout-title">いまのパターンは聞かれません</div><p>管理者としてログインしていれば、いまのパターンが分からなくても変えられます。</p></div>
+
+        <nav class="page-nav">
+            <a href="admin.html" class="prev">&laquo; 管理画面の見方</a>
+            <a href="clear.html" class="next">パターンの解除 &raquo;</a>
+        </nav>
+
+        <footer class="manual-footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛 (Tsuyoshi Kashiwazaki)</a></p>
+            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.2 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
+        </footer>
+    </main>
+
+    <div class="lightbox"></div>
+    <script src="js/manual.js"></script>
+</body>
+</html>

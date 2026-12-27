@@ -58,14 +58,14 @@ function kashiwazaki_pattern_lock_enqueue_login_assets() {
 		'kashiwazaki-pattern-lock-widget',
 		KASHIWASAKI_PATTERN_LOCK_URL . 'assets/css/kashiwazaki-pattern-lock-widget.css',
 		array(),
-		KASHIWASAKI_PATTERN_LOCK_VERSION
+		kashiwazaki_pattern_lock_asset_version( 'assets/css/kashiwazaki-pattern-lock-widget.css' )
 	);
 
 	wp_enqueue_script(
 		'kashiwazaki-pattern-lock-widget',
 		KASHIWASAKI_PATTERN_LOCK_URL . 'assets/js/kashiwazaki-pattern-lock-widget.js',
 		array(),
-		KASHIWASAKI_PATTERN_LOCK_VERSION,
+		kashiwazaki_pattern_lock_asset_version( 'assets/js/kashiwazaki-pattern-lock-widget.js' ),
 		true
 	);
 }
@@ -80,16 +80,20 @@ function kashiwazaki_pattern_lock_render_login_field() {
 	if ( ! kashiwazaki_pattern_lock_is_enabled() ) {
 		return;
 	}
+
+	// パターンの誤りで戻ったとき、WordPress は入力済みのユーザー名を消す。もう一度入れなくて済むよう、画面側で戻す。
+	$username = kashiwazaki_pattern_lock_failed_by_pattern() && isset( $_POST['log'] ) && is_string( $_POST['log'] ) ? wp_unslash( $_POST['log'] ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- 本人が送った値を、エスケープして同じ画面に戻すだけ。
 	?>
-	<div class="kashiwazaki-pattern-lock-login">
+	<div class="kashiwazaki-pattern-lock-login" data-kashiwazaki-pattern-lock-username="<?php echo esc_attr( $username ); ?>">
 		<?php
 		kashiwazaki_pattern_lock_render_widget(
 			array(
 				'name'       => KASHIWASAKI_PATTERN_LOCK_FORM_FIELD,
 				'id'         => 'kashiwazaki-pattern-lock-login',
-				'label'      => __( 'パターン', KASHIWASAKI_PATTERN_LOCK_TEXTDOMAIN ),
-				'class'      => 'kashiwazaki-pattern-lock--login',
-				'show_clear' => true,
+				'label'       => __( 'パターン', KASHIWASAKI_PATTERN_LOCK_TEXTDOMAIN ),
+				'description' => __( '点を順番になぞって入力します。', KASHIWASAKI_PATTERN_LOCK_TEXTDOMAIN ),
+				'class'       => 'kashiwazaki-pattern-lock--login',
+				'show_clear'  => true,
 			)
 		);
 		?>
@@ -234,7 +238,7 @@ function kashiwazaki_pattern_lock_authenticate( $user, $username, $password ) {
 	if ( ! kashiwazaki_pattern_lock_verify_pattern( $validated['normalized'], $settings['pattern_hash'] ) ) {
 		return new WP_Error(
 			'kashiwazaki_pattern_lock_wrong',
-			__( '<strong>パターンが正しくありません。</strong>もう一度なぞって入力してください。', KASHIWASAKI_PATTERN_LOCK_TEXTDOMAIN )
+			__( '<strong>パターンが正しくありません。</strong>もう一度なぞって入力してください。分からないときは、サイトの管理者に確認してください。', KASHIWASAKI_PATTERN_LOCK_TEXTDOMAIN )
 		);
 	}
 
@@ -275,6 +279,80 @@ function kashiwazaki_pattern_lock_handle_login_failed( $username, $error = null 
 add_action( 'wp_login_failed', 'kashiwazaki_pattern_lock_handle_login_failed', 10, 2 );
 
 /**
+ * このログインの失敗が、パターンによるものか（この要求での結果）を覚える・返す。
+ *
+ * @param bool|null $set 記録するときだけ渡す。
+ * @return bool
+ */
+function kashiwazaki_pattern_lock_failed_by_pattern( $set = null ) {
+	static $failed = false;
+
+	if ( null !== $set ) {
+		$failed = (bool) $set;
+	}
+
+	return $failed;
+}
+
+/**
+ * ログインに失敗した画面で、制限に近いこと・制限されたことを知らせる。
+ *
+ * 残りが 2 回以下になったら回数を、上限に達したら制限の時間を、もとのエラーの下に足す。
+ *
+ * @param WP_Error $errors      ログイン画面に出すエラー。
+ * @param string   $redirect_to ログイン後の移動先。
+ * @return WP_Error
+ */
+function kashiwazaki_pattern_lock_add_limit_message( $errors, $redirect_to = '' ) {
+	unset( $redirect_to );
+
+	if ( ! ( $errors instanceof WP_Error ) || ! $errors->has_errors() || ! kashiwazaki_pattern_lock_is_enabled() ) {
+		return $errors;
+	}
+
+	if ( 0 === strpos( (string) $errors->get_error_code(), 'kashiwazaki_pattern_lock_' ) ) {
+		kashiwazaki_pattern_lock_failed_by_pattern( true );
+	}
+
+	if ( ! isset( $_POST['log'] ) || ! is_string( $_POST['log'] ) || in_array( 'kashiwazaki_pattern_lock_locked', $errors->get_error_codes(), true ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		return $errors;
+	}
+
+	// 失敗を数えたときと同じ形（wp_authenticate() と同じ整え方）のユーザー名で調べる。
+	$username = sanitize_user( wp_unslash( $_POST['log'] ) ); // phpcs:ignore WordPress.Security.NonceVerification.Missing, WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+	if ( '' === trim( $username ) ) {
+		return $errors;
+	}
+
+	$settings = kashiwazaki_pattern_lock_get_settings();
+	$status   = kashiwazaki_pattern_lock_get_lock_status( $username );
+
+	if ( $status['locked'] ) {
+		$errors->add(
+			'kashiwazaki_pattern_lock_now_locked',
+			sprintf(
+				/* translators: %d: minutes until the login restriction is lifted. */
+				__( '<strong>失敗が続いたため、ログインを制限しました。</strong>約 %d 分後にもう一度お試しください。', KASHIWASAKI_PATTERN_LOCK_TEXTDOMAIN ),
+				(int) $status['minutes']
+			)
+		);
+	} elseif ( $status['remaining'] <= 2 && $status['remaining'] < (int) $settings['max_attempts'] ) {
+		$errors->add(
+			'kashiwazaki_pattern_lock_remaining',
+			sprintf(
+				/* translators: 1: remaining attempts, 2: lockout minutes. */
+				__( 'あと %1$d 回失敗すると、%2$d 分間ログインできなくなります。', KASHIWASAKI_PATTERN_LOCK_TEXTDOMAIN ),
+				(int) $status['remaining'],
+				(int) $settings['lockout_minutes']
+			)
+		);
+	}
+
+	return $errors;
+}
+add_filter( 'wp_login_errors', 'kashiwazaki_pattern_lock_add_limit_message', 10, 2 );
+
+/**
  * ログインに成功したら、その組み合わせの失敗回数を消す。
  *
  * @param string  $user_login ログインしたユーザー名。
@@ -288,7 +366,7 @@ function kashiwazaki_pattern_lock_handle_login_success( $user_login, $user = nul
 
 	kashiwazaki_pattern_lock_clear_failures( $user_login );
 
-	// メールアドレスでログインした場合、失敗はメールアドレスをキーに数えている。
+	// 1.0.1 までは、メールアドレスで入れた失敗をメールアドレスのキーで数えていた。その記録も消す。
 	if ( $user instanceof WP_User && ! empty( $user->user_email ) ) {
 		kashiwazaki_pattern_lock_clear_failures( $user->user_email );
 	}

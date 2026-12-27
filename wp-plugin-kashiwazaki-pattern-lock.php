@@ -3,7 +3,7 @@
  * Plugin Name: Kashiwazaki Pattern Lock
  * Plugin URI: https://www.tsuyoshikashiwazaki.jp
  * Description: WordPress標準のログイン画面に、9点をなぞるパターンロック認証を追加するプラグインです。
- * Version: 1.0.1
+ * Version: 1.0.2
  * Author: 柏崎剛 (Tsuyoshi Kashiwazaki)
  * Author URI: https://www.tsuyoshikashiwazaki.jp/profile/
  * License: GPL-2.0-or-later
@@ -27,11 +27,15 @@ if ( ! defined( 'ABSPATH' ) ) {
  * 名称は省略せず、常に「Kashiwazaki Pattern Lock」と表記する方針のため、
  * 定数・関数の接頭辞も省略形を使わずフル表記にしている。
  */
-define( 'KASHIWASAKI_PATTERN_LOCK_VERSION', '1.0.1' );
+define( 'KASHIWASAKI_PATTERN_LOCK_VERSION', '1.0.2' );
 define( 'KASHIWASAKI_PATTERN_LOCK_FILE', __FILE__ );
 define( 'KASHIWASAKI_PATTERN_LOCK_DIR', plugin_dir_path( __FILE__ ) );
 define( 'KASHIWASAKI_PATTERN_LOCK_URL', plugin_dir_url( __FILE__ ) );
 define( 'KASHIWASAKI_PATTERN_LOCK_BASENAME', plugin_basename( __FILE__ ) );
+
+/** マニュアル（公開ページ）と、開発者向けの説明の場所。 */
+define( 'KASHIWASAKI_PATTERN_LOCK_MANUAL_URL', 'https://tsuyoshikashiwazaki.github.io/wp-plugin-kashiwazaki-pattern-lock/' );
+define( 'KASHIWASAKI_PATTERN_LOCK_README_URL', 'https://github.com/TsuyoshiKashiwazaki/wp-plugin-kashiwazaki-pattern-lock#readme' );
 
 /** 管理メニューのスラッグと表示位置。 */
 define( 'KASHIWASAKI_PATTERN_LOCK_MENU_SLUG', 'kashiwazaki-pattern-lock' );
@@ -79,6 +83,20 @@ require_once KASHIWASAKI_PATTERN_LOCK_DIR . 'includes/kashiwazaki-pattern-lock-r
 require_once KASHIWASAKI_PATTERN_LOCK_DIR . 'includes/kashiwazaki-pattern-lock-widget.php';
 require_once KASHIWASAKI_PATTERN_LOCK_DIR . 'includes/kashiwazaki-pattern-lock-login.php';
 require_once KASHIWASAKI_PATTERN_LOCK_DIR . 'includes/kashiwazaki-pattern-lock-admin.php';
+
+/**
+ * CSS / JavaScript の版（ファイルの更新時刻つき）を返す。
+ *
+ * 更新したあと、ブラウザに残った古いファイルが使われ続けないようにする。
+ *
+ * @param string $path プラグインのフォルダからの相対パス。
+ * @return string
+ */
+function kashiwazaki_pattern_lock_asset_version( $path ) {
+	$time = @filemtime( KASHIWASAKI_PATTERN_LOCK_DIR . $path );
+
+	return KASHIWASAKI_PATTERN_LOCK_VERSION . ( $time ? '.' . $time : '' );
+}
 
 /**
  * 翻訳ファイルを読み込む。

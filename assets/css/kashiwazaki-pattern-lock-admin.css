@@ -5,6 +5,10 @@
  * 見出し・本文・操作のまとまりを揃える。
  */
 
+.kpl-tabs {
+	max-width: 860px;
+}
+
 .kpl-layout {
 	width: 100%;
 	max-width: 860px;
@@ -15,6 +19,14 @@
 	min-width: 0;
 	margin: 0 0 16px;
 	overflow-wrap: anywhere;
+}
+
+.kpl-panel .postbox-header .hndle {
+	margin: 0;
+	padding: 12px;
+	font-size: 15px;
+	line-height: 1.4;
+	cursor: default;
 }
 
 .kpl-panel .inside {
@@ -46,6 +58,7 @@
 /* パネル下部の操作帯 */
 .kpl-actions {
 	display: flex;
+	align-items: center;
 	flex-wrap: wrap;
 	gap: 8px;
 	padding: 12px;
@@ -62,44 +75,52 @@
 	background: #f6f7f7;
 }
 
-/* 解除パネルは左の赤帯で危険な操作だと分かるようにする。 */
-.kpl-panel--danger {
-	border-left: 4px solid #d63638;
+.kpl-actions__note {
+	color: #50575e;
+	font-size: 13px;
 }
 
-/* 折りたたみパネル（補足・対応範囲と制限） */
-.kpl-help > summary {
-	display: flex;
-	align-items: center;
-	padding: 0 12px;
+/* 取り返しに手間のかかる操作のボタン */
+.wp-core-ui .kpl-button-danger,
+.wp-core-ui .kpl-button-danger:hover,
+.wp-core-ui .kpl-button-danger:focus {
+	border-color: #b32d2e;
+	color: #b32d2e;
+}
+
+.kpl-url {
+	display: inline-block;
+	max-width: 100%;
+	overflow-wrap: anywhere;
+	user-select: all;
+	-webkit-user-select: all;
+}
+
+.kpl-manual {
+	margin: 12px 0 0;
+}
+
+.kpl-more {
+	margin: 8px 0 0;
+}
+
+.kpl-more > summary {
+	width: fit-content;
+	color: var(--wp-admin-theme-color, #2271b1);
 	cursor: pointer;
-	list-style: none;
 }
 
-.kpl-help > summary::-webkit-details-marker {
-	display: none;
+.kpl-more[open] > summary {
+	margin-bottom: 8px;
 }
 
-.kpl-help > summary .hndle {
-	margin: 0;
-	padding: 12px 0;
-	font-size: 14px;
-	font-weight: 600;
-	color: #2271b1;
+.kpl-scope {
+	margin: 0 0 12px;
 }
 
-.kpl-help > summary::before {
-	content: "\25B8";
-	margin-right: 8px;
-	color: #2271b1;
-}
-
-.kpl-help[open] > summary::before {
-	content: "\25BE";
-}
-
-.kpl-help[open] > summary {
-	border-bottom: 1px solid #c3c4c7;
+.kpl-scope th:last-child,
+.kpl-scope td:last-child {
+	width: 40%;
 }
 
 /* パネル内の「パターンを変更する」折りたたみ */
@@ -142,7 +163,7 @@
 /* 横並びのとき、説明の行数が違っても 2 つの盤面の上端をそろえる。 */
 @media screen and (min-width: 783px) {
 	.kashiwazaki-pattern-lock-form__fields .kashiwazaki-pattern-lock__heading {
-		min-height: 60px;
+		min-height: 42px;
 	}
 }
 
@@ -162,7 +183,7 @@
 .kashiwazaki-pattern-lock-admin__form-error {
 	margin: 0 0 16px;
 	padding: 10px 12px;
-	border-left: 4px solid #d63638;
+	border: 1px solid #d63638;
 	background: #fcf0f1;
 	color: #b32d2e;
 	font-weight: 600;

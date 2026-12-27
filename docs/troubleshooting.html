@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>トラブルシューティング - Kashiwazaki Pattern Lock マニュアル</title>
+    <title>困ったとき - Kashiwazaki Pattern Lock マニュアル</title>
+    <meta name="description" content="画面に出る文と、起きていることから探せます。文の一部をページ内検索（Ctrl + F、Mac は ⌘ + F）で探すのが早道です。">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,168 +12,72 @@
     <nav class="sidebar">
         <div class="sidebar-header">
             <h2 style="color:#fff;">Kashiwazaki Pattern Lock</h2>
-            <span class="version">v1.0.1</span>
-            <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
         </div>
         <ul>
+            <li class="section-label">はじめに</li>
             <li><a href="index.html">概要</a></li>
-            <li><a href="setup.html">インストール・初期設定</a></li>
-            <li><a href="login.html">ログイン画面のパターン入力</a></li>
-            <li><a href="admin-initial.html">管理画面：初期設定</a></li>
-            <li><a href="admin.html">管理画面：設定済み</a></li>
-            <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+            <li><a href="setup.html">インストール</a></li>
+            <li><a href="admin-initial.html">最初のパターンを決める</a></li>
+            <li><a href="check.html">設定した後に確かめる</a></li>
+            <li class="section-label">ログインする</li>
+            <li><a href="login.html">ログイン画面の使い方</a></li>
+            <li><a href="login-mobile.html">パターンの入力のしかた</a></li>
+            <li><a href="pattern-rules.html">パターンの決まりと選び方</a></li>
+            <li><a href="login-errors.html">ログインに失敗したとき</a></li>
+            <li class="section-label">管理画面</li>
+            <li><a href="admin.html">管理画面の見方</a></li>
+            <li><a href="change.html">パターンの変更</a></li>
+            <li><a href="clear.html">パターンの解除</a></li>
+            <li><a href="limits.html">ログイン制限の設定</a></li>
+            <li><a href="unlock.html">いまの制限と解除</a></li>
+            <li><a href="cloudflare.html">Cloudflare を使っているサイト</a></li>
+            <li class="section-label">もっと知る</li>
+            <li><a href="scope.html">パターンが必要な場所</a></li>
+            <li><a href="examples.html">目的別の使い方の例</a></li>
+            <li class="section-label">困ったとき</li>
+            <li><a href="recovery.html">パターンを忘れたとき</a></li>
+            <li><a href="maintenance.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
             <li><a href="glossary.html">用語集</a></li>
         </ul>
     </nav>
 
     <main class="content">
-        <h1>トラブルシューティング</h1>
-        <p class="lead">「パターン欄が出ない」「ログインできない」など、うまくいかないときの確認事項をまとめました。</p>
+        <h1>困ったとき</h1>
+        
+        <p class="lead">画面に出る文と、起きていることから探せます。文の一部をページ内検索（Ctrl + F、Mac は ⌘ + F）で探すのが早道です。</p>
 
-        <figure class="infographic">
-            <img src="images/infographics/troubleshooting.png" alt="困ったときの切り分け">
-            <figcaption>図: 症状から原因を切り分ける</figcaption>
-        </figure>
-
-        <section>
-            <h2>症状から探す</h2>
-            <table>
-                <thead>
-                    <tr><th>症状</th><th>確認すること</th><th>詳しく</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>ログイン画面にパターン欄が出ない</td><td>パターンが未設定ではないか／プラグインが有効か</td><td><a href="#notshown">詳細</a></td></tr>
-                    <tr><td>正しいはずなのにログインできない</td><td>制限中ではないか／順番や点の数が合っているか</td><td><a href="#locked">詳細</a></td></tr>
-                    <tr><td>パターンを忘れた／管理画面に入れない</td><td>無効化して標準のログインに戻す</td><td><a href="#forgot">詳細</a></td></tr>
-                    <tr><td>パターン欄が操作できない</td><td>JavaScript が有効か</td><td><a href="#nojs">詳細</a></td></tr>
-                    <tr><td>管理者を含む全員が、同時にログインを制限される</td><td>Cloudflare 以外のリバースプロキシ・CDN の背後で、全員が同じ IP アドレスに見えていないか</td><td><a href="#proxy">詳細</a></td></tr>
-                </tbody>
-            </table>
+        <figure class="infographic"><img src="images/infographics/troubleshooting.png" alt="まず、どれに当てはまるかを見ます" class="lightbox-trigger"><figcaption>まず、どれに当てはまるかを見ます</figcaption></figure>
+        <section><h2>ログイン画面に出る文</h2><figure class="screenshot" style="max-width:420px"><img src="images/screenshots/48-wrong.png" alt="文は、ログイン画面の上に出ます" class="lightbox-trigger"><figcaption>文は、ログイン画面の上に出ます</figcaption></figure>
+        <table><thead><tr><th>画面に出る文</th><th>意味</th><th>すること</th></tr></thead><tbody><tr><td>パターンが入力されていません。</td><td>点をなぞらずに「ログイン」を押しました。</td><td>4 点以上をなぞります。</td></tr><tr><td>パターンが短すぎます。</td><td>点が 3 つ以下です。</td><td>4 点以上をなぞります。</td></tr><tr><td>パターンを読み取れませんでした。</td><td>入力がうまく送られませんでした。</td><td>画面を読み込み直して、もう一度なぞります。</td></tr><tr><td>パターンが正しくありません。</td><td>決めたパターンと違います。</td><td>順番を確かめてなぞり直します。分からなければ管理者に聞きます。</td></tr><tr><td>あと 2 回失敗すると、15 分間ログインできなくなります。</td><td>止まるまでの残りの回数です。</td><td>あいまいなら、試すのをやめて確かめます。</td></tr><tr><td>失敗が続いたため、ログインを制限しました。</td><td>いまの失敗で止まりました。</td><td>表示された分数を待つか、管理者に解いてもらいます。</td></tr><tr><td>ログインを制限しています。</td><td>止まっている途中です。</td><td>同じです（<a href="unlock.html">いまの制限と解除</a>）。</td></tr><tr><td>パターン入力には JavaScript が必要です。</td><td>ブラウザの JavaScript が切ってあります。</td><td>ブラウザの設定でオンにします。</td></tr></tbody></table>
         </section>
-
-        <section id="notshown">
-            <h2>パターン欄が出ない</h2>
-            <ol class="step">
-                <li>
-                    <div class="step-number">1</div>
-                    <div class="step-content"><p>管理画面の <strong>Kashiwazaki Pattern Lock</strong> を開き、「現在の状態」または初期設定画面が出るか確認します。</p></div>
-                </li>
-                <li>
-                    <div class="step-number">2</div>
-                    <div class="step-content"><p>初期設定画面が出る場合は、まだパターンが設定されていません。パターンを設定すると、ログイン画面に欄が表示されます。</p></div>
-                </li>
-                <li>
-                    <div class="step-number">3</div>
-                    <div class="step-content"><p>管理メニューに項目が無い場合は、プラグインが有効になっているか「プラグイン」一覧で確認します。</p></div>
-                </li>
-            </ol>
-            <div class="callout callout-note">
-                <div class="callout-title">すでにログインしている場合</div>
-                <p>ログイン済みの状態では、ログイン画面は表示されません。一度ログアウトすると確認できます。</p>
-            </div>
+        <section><h2>管理画面に出る緑の知らせ</h2>
+        <table><thead><tr><th>画面に出る文</th><th>意味</th><th>すること</th></tr></thead><tbody><tr><td>パターンを設定しました。</td><td>最初のパターンを保存しました。</td><td>ログアウトする前に、ログインを試します。</td></tr><tr><td>パターンを変更しました。</td><td>新しいパターンに変わりました。</td><td>ログインを試し、使う人に知らせます。</td></tr><tr><td>パターンを解除しました。</td><td>パターンが要らなくなりました。</td><td>ありません。</td></tr><tr><td>ログイン制限を保存しました。</td><td>回数と時間が変わりました。</td><td>ありません。</td></tr><tr><td>失敗の記録を消しました。</td><td>止まっていた人が、すぐログインできます。</td><td>本人に知らせます。</td></tr></tbody></table>
         </section>
-
-        <section id="locked">
-            <h2>正しいはずなのにログインできない</h2>
-            <p>画面上部のメッセージを確認してください。</p>
-            <table>
-                <thead>
-                    <tr><th>メッセージ</th><th>意味</th><th>対処</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>ログインを制限しています。…約 N 分後にもう一度お試しください。</td><td>失敗が続き、一時的にログインできません。</td><td>表示された時間が過ぎるまで待ちます。解除の操作はありません。</td></tr>
-                    <tr><td>パターンが正しくありません。…</td><td>パターンが設定と違います。</td><td>選ぶ点・順番を確認して、もう一度入力します。</td></tr>
-                    <tr><td>ユーザー名またはパスワードが違う、というエラー</td><td>ユーザー名かパスワードが違います。</td><td>パターンより先に、ユーザー名・パスワードを確認します。</td></tr>
-                </tbody>
-            </table>
-            <div class="callout callout-tip">
-                <div class="callout-title">確認のポイント</div>
-                <ul>
-                    <li>点をなぞる<strong>順番</strong>が決められたとおりか。</li>
-                    <li>飛び越えた点が自動で選ばれていないか（例: 1 から 3 へなぞると 2 も選ばれます）。</li>
-                    <li>4点以上あるか。</li>
-                </ul>
-            </div>
+        <section><h2>管理画面に出る赤い文</h2>
+        <table><thead><tr><th>画面に出る文</th><th>意味</th><th>すること</th></tr></thead><tbody><tr><td>1 のパターンと違います。</td><td>2 つのパターンが同じではありません。</td><td>右側をなぞり直します。</td></tr><tr><td>確認用のパターンが一致しませんでした。</td><td>2 つが違うまま送られました。</td><td>両方をなぞり直します。</td></tr><tr><td>パターンが短すぎます。</td><td>点が 3 つ以下です。</td><td>4 点以上にします。</td></tr><tr><td>パターンを保存できませんでした。</td><td>サイトに保存できませんでした。</td><td>もう一度試します。続くときは、サーバーの空き容量などを確かめます。</td></tr><tr><td>パターンを解除できませんでした。</td><td>サイトに保存できませんでした。</td><td>もう一度試します。</td></tr><tr><td>解除の影響を確認し、「上記を確認しました」にチェックを入れてください。</td><td>チェックがありません。</td><td>チェックを入れてから押します。</td></tr><tr><td>設定の値が範囲外です。</td><td>使えない数字です。</td><td>1〜20 回、1〜1440 分にします。</td></tr><tr><td>ログイン制限の設定を保存できませんでした。</td><td>サイトに保存できませんでした。</td><td>もう一度試します。</td></tr><tr><td>失敗の記録を消せませんでした。</td><td>サイトに保存できませんでした。</td><td>もう一度試します。</td></tr><tr><td>ログイン制限に使うテーブルがありません。</td><td>失敗の回数を記録する場所を作れていません。パターンの確認は働いています。</td><td>サーバーの管理者に、画面の文をそのまま伝えます。直ったら設定画面を開き直します。</td></tr><tr><td>この操作を行う権限がありません。</td><td>管理者ではない人が開きました。</td><td>管理者に頼みます。</td></tr></tbody></table>
         </section>
-
-        <section id="proxy">
-            <h2>全員が同時にログインを制限される（Cloudflare 以外のリバースプロキシ・CDN の背後）</h2>
-            <p>ログイン制限は、接続元の IP アドレスごとに失敗を数えます。<strong>Cloudflare の背後では、本当の接続元の IP アドレスを使うので、この問題は起きません。</strong>管理画面の「ログイン制限の設定」にある「Cloudflare 経由のとき、本当の接続元の IP アドレスを使う」が<strong>オン</strong>になっているかを確かめてください（既定はオンです）。それ以外のリバースプロキシや CDN の背後では、全員が同じ IP アドレスに見えるため、誰か 1 人が失敗を重ねる（既定では 50 回）だけで、同じ経路の全員が一定時間ログインできなくなります。</p>
-            <p>対処は、フィルター <code>kashiwazaki_pattern_lock_client_ip</code> で、信頼できる経路の本当の IP アドレスを返すことです。設定例と注意点は、README.md の「リバースプロキシ・CDN の背後で使うとき」にあります。制限は時間が過ぎれば解除されます。すぐに入りたいときは、プラグインのフォルダー名を変えて無効化してください（下の「パターンを忘れた」と同じ手順です）。</p>
+        <section><h2>ログイン画面に 9 つの点が出ない</h2><ul><li>パターンをまだ決めていない → 管理画面で決めます（<a href="admin-initial.html">最初のパターンを決める</a>）。</li><li>プラグインが停止している → 「プラグイン」の画面で有効にします。</li><li>ほかのプラグインがログイン画面を置き換えている → 「<a href="scope.html">パターンが必要な場所</a>」をご覧ください。</li></ul><figure class="screenshot"><img src="images/screenshots/03-setup-notice.png" alt="パターンを決めていないときに出る案内" class="lightbox-trigger"><figcaption>パターンを決めていないときに出る案内</figcaption></figure>
         </section>
-
-        <section id="forgot">
-            <h2>パターンを忘れた・管理画面に入れない</h2>
-            <p>パターンを忘れると、管理画面にも入れなくなります。その場合は、プラグインを無効化して標準のログインに戻します。<strong>サーバーのファイル管理画面（FTP クライアントなど）</strong>で、次の作業をしてください。</p>
-
-            <ol class="step">
-                <li>
-                    <div class="step-number">1</div>
-                    <div class="step-content"><p><strong>wp-content/plugins/</strong> を開きます。</p></div>
-                </li>
-                <li>
-                    <div class="step-number">2</div>
-                    <div class="step-content"><p><strong>wp-plugin-kashiwazaki-pattern-lock</strong> フォルダーの名前を、<strong>wp-plugin-kashiwazaki-pattern-lock.disabled</strong> などに変更します。</p></div>
-                </li>
-                <li>
-                    <div class="step-number">3</div>
-                    <div class="step-content"><p>WordPress がこのプラグインを自動的に無効化し、標準のユーザー名・パスワードだけでログインできる状態に戻ります。</p></div>
-                </li>
-                <li>
-                    <div class="step-number">4</div>
-                    <div class="step-content"><p>ログイン後、フォルダー名を元に戻して再度有効化し、管理画面でパターンを設定し直してください。</p></div>
-                </li>
-            </ol>
-
-            <div class="callout callout-warning">
-                <div class="callout-title">フォルダーを削除した場合</div>
-                <p>フォルダーを削除しただけでは設定が残ることがあります。再インストールすると、以前のパターンがそのまま戻ることがあります。作り直す場合は、管理画面の「プラグイン」一覧から削除してください。</p>
-            </div>
-
-            <div class="callout callout-note">
-                <div class="callout-title">失敗が続いて制限されている場合</div>
-                <p>制限中は、正しいパターンを入力してもログインできません。設定した時間（既定 15 分）が過ぎるまで待つか、上の手順で無効化してください。</p>
-            </div>
+        <section><h2>正しいはずなのに「正しくありません」と出る</h2><ul><li>なぞり始める点が逆になっていませんか。順番が違うと別のパターンです。</li><li>途中の点に触れていませんか。青くなった点を、送る前に見直します。</li><li>だれかがパターンを変えていませんか。「現在の状態」の「最終更新」で分かります。</li></ul><figure class="screenshot"><img src="images/screenshots/15-status.png" alt="「最終更新」に、変えた日時と人が出ます" class="lightbox-trigger"><figcaption>「最終更新」に、変えた日時と人が出ます</figcaption></figure>
         </section>
-
-        <section id="nojs">
-            <h2>パターン欄が操作できない</h2>
-            <p>パターンの入力には JavaScript が必要です。ブラウザーの設定で JavaScript を有効にしてください。無効のままだと、パターンを入力できずログインできません。画面にはその旨の案内が表示されます。</p>
+        <section><h2>全員が一度にログインできなくなった</h2><p>全員が同じ場所から来たように見えている可能性があります。Cloudflare などを使っているサイトで起きます。「制限をすべて解除」で解いたあと、「<a href="cloudflare.html">Cloudflare を使っているサイト</a>」を確かめてください。同じ会社や家から使っていて、失敗が合わせて 50 回以上になったときにも起きます。</p>
         </section>
-
-        <section>
-            <h2>よくある質問</h2>
-
-            <h3>パターンを変えたい</h3>
-            <p>管理画面の「パターンの変更」から変更できます。変更すると全ユーザーが新しいパターンを使うことになるため、利用者への案内が必要です。</p>
-
-            <h3>設定したパターンはどこで確認できますか</h3>
-            <p>パターンの内容は表示されません。「現在の状態」で、設定済みかどうかと点の数だけ確認できます。忘れた場合は設定し直してください。</p>
-
-            <h3>何点にすればよいですか</h3>
-            <p>4点以上が設定できます。6点以上をおすすめします。点が多いほど、第三者が言い当てにくくなります。</p>
-
-            <h3>パターンをやめたい</h3>
-            <p>管理画面の「パターンの解除」で解除できます。全ユーザーのログインが、パターン不要の状態に戻ります。</p>
-
-            <h3>アプリや外部サービスからはパターンが必要ですか</h3>
-            <p>いいえ。パターンが求められるのは WordPress 標準のログイン画面だけです。アプリ・外部サービスからの接続などは対象外です。</p>
-
-            <h3>プラグインを無効化するとどうなりますか</h3>
-            <p>パターン入力欄が消え、標準のユーザー名・パスワードだけでログインできる状態に戻ります。設定内容は残るため、再度有効化すると元のパターンが使われます。</p>
-
-            <h3>複数のユーザーで別々のパターンにできますか</h3>
-            <p>できません。パターンはサイト共通で1つです。すべての利用者が同じパターンを使います。</p>
+        <section><h2>管理画面のメニューが出ない</h2><p>メニューは、管理者だけに出ます。編集者や投稿者の人には出ません。</p>
+        </section>
+        <section><h2>それでも解決しないとき</h2><p>次の 4 つを書き出してから、サイトの管理者や作った人に相談してください。</p><ul><li>画面に出た文（そのまま）</li><li>いつから、だれに起きているか</li><li>使っているブラウザと機器</li><li>プラグインと WordPress の版</li></ul>
         </section>
 
         <nav class="page-nav">
-            <a href="admin.html" class="prev">&laquo; 管理画面：設定済み</a>
+            <a href="maintenance.html" class="prev">&laquo; 更新・停止・削除</a>
             <a href="glossary.html" class="next">用語集 &raquo;</a>
         </nav>
 
         <footer class="manual-footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛 (Tsuyoshi Kashiwazaki)</a></p>
-            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.1 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
+            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.2 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
         </footer>
     </main>
 

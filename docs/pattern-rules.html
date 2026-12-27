@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>パターンの決まりと選び方 - Kashiwazaki Pattern Lock マニュアル</title>
+    <meta name="description" content="どんなパターンが使えるか、どれくらいの点の数がよいかを説明します。">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <button class="hamburger-btn" aria-label="メニューを開く">&#9776;</button>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2 style="color:#fff;">Kashiwazaki Pattern Lock</h2>
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
+        </div>
+        <ul>
+            <li class="section-label">はじめに</li>
+            <li><a href="index.html">概要</a></li>
+            <li><a href="setup.html">インストール</a></li>
+            <li><a href="admin-initial.html">最初のパターンを決める</a></li>
+            <li><a href="check.html">設定した後に確かめる</a></li>
+            <li class="section-label">ログインする</li>
+            <li><a href="login.html">ログイン画面の使い方</a></li>
+            <li><a href="login-mobile.html">パターンの入力のしかた</a></li>
+            <li><a href="pattern-rules.html">パターンの決まりと選び方</a></li>
+            <li><a href="login-errors.html">ログインに失敗したとき</a></li>
+            <li class="section-label">管理画面</li>
+            <li><a href="admin.html">管理画面の見方</a></li>
+            <li><a href="change.html">パターンの変更</a></li>
+            <li><a href="clear.html">パターンの解除</a></li>
+            <li><a href="limits.html">ログイン制限の設定</a></li>
+            <li><a href="unlock.html">いまの制限と解除</a></li>
+            <li><a href="cloudflare.html">Cloudflare を使っているサイト</a></li>
+            <li class="section-label">もっと知る</li>
+            <li><a href="scope.html">パターンが必要な場所</a></li>
+            <li><a href="examples.html">目的別の使い方の例</a></li>
+            <li class="section-label">困ったとき</li>
+            <li><a href="recovery.html">パターンを忘れたとき</a></li>
+            <li><a href="maintenance.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
+            <li><a href="glossary.html">用語集</a></li>
+        </ul>
+    </nav>
+
+    <main class="content">
+        <h1>パターンの決まりと選び方</h1>
+        
+        <p class="lead">どんなパターンが使えるか、どれくらいの点の数がよいかを説明します。</p>
+
+        <figure class="infographic"><img src="images/infographics/pattern-rules.png" alt="飛び越えた点は、自動で選ばれます" class="lightbox-trigger"><figcaption>飛び越えた点は、自動で選ばれます</figcaption></figure>
+        <section><h2>4 つの決まり</h2>
+        <table><thead><tr><th>決まり</th><th>説明</th></tr></thead><tbody><tr><td>4 点以上</td><td>3 点以下では保存もログインもできません。</td></tr><tr><td>同じ点は 1 回だけ</td><td>一度通った点は、もう一度選べません。</td></tr><tr><td>順番も合っていること</td><td>形が同じでも、なぞる順番が違えば別のパターンです。</td></tr><tr><td>飛び越えた点も入る</td><td>間にある、まだ選んでいない点は自動で選ばれます。</td></tr></tbody></table>
+        </section>
+        <section><h2>順番が違うと別のパターンになる</h2><p>次の 2 つは同じ形に見えますが、始めた点が違うので別のパターンです。</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;"><div style="flex:1 1 260px;max-width:360px;"><figure class="screenshot"><img src="images/screenshots/46-order-a.png" alt="1 → 2 → 3 → 6" class="lightbox-trigger"><figcaption>1 → 2 → 3 → 6</figcaption></figure></div><div style="flex:1 1 260px;max-width:360px;"><figure class="screenshot"><img src="images/screenshots/47-order-b.png" alt="6 → 3 → 2 → 1" class="lightbox-trigger"><figcaption>6 → 3 → 2 → 1</figcaption></figure></div></div>
+        </section>
+        <section><h2>飛び越えた点の扱い</h2><p>1 から 3 へまっすぐなぞると、間の 2 も選ばれます。1 から 9 へなぞると、間の 5 も選ばれます。</p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;"><div style="flex:1 1 260px;max-width:360px;"><figure class="screenshot"><img src="images/screenshots/38-skip-row.png" alt="1 から 3 へ。2 も入ります" class="lightbox-trigger"><figcaption>1 から 3 へ。2 も入ります</figcaption></figure></div><div style="flex:1 1 260px;max-width:360px;"><figure class="screenshot"><img src="images/screenshots/39-skip-diag.png" alt="1 から 9 へ。5 も入ります" class="lightbox-trigger"><figcaption>1 から 9 へ。5 も入ります</figcaption></figure></div></div><p>間の点がもう選ばれているときは、そのまま飛び越えます。次の例は、2 → 5 → 1 → 9 の順です。5 は先に選んであるので、1 から 9 へ直接つながります。</p><figure class="screenshot" style="max-width:360px"><img src="images/screenshots/40-pass-used.png" alt="2 → 5 → 1 → 9" class="lightbox-trigger"><figcaption>2 → 5 → 1 → 9</figcaption></figure>
+        </section>
+        <section><h2>点の数と、組み合わせの数</h2><p>点が多いほど組み合わせが増え、当てられにくくなります。</p>
+        <table><thead><tr><th>点の数</th><th>組み合わせの数</th></tr></thead><tbody><tr><td>4 点</td><td>1,624 通り</td></tr><tr><td>5 点</td><td>7,152 通り</td></tr><tr><td>6 点</td><td>26,016 通り</td></tr><tr><td>7 点</td><td>72,912 通り</td></tr><tr><td>8 点・9 点</td><td>それぞれ 140,704 通り</td></tr></tbody></table><p>4 点と 6 点では、およそ 16 倍の差があります。<strong>6 点以上をおすすめします。</strong></p><div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;"><div style="flex:1 1 260px;max-width:360px;"><figure class="screenshot"><img src="images/screenshots/43-ex-4.png" alt="4 点の例" class="lightbox-trigger"><figcaption>4 点の例</figcaption></figure></div><div style="flex:1 1 260px;max-width:360px;"><figure class="screenshot"><img src="images/screenshots/44-ex-6.png" alt="6 点の例" class="lightbox-trigger"><figcaption>6 点の例</figcaption></figure></div><div style="flex:1 1 260px;max-width:360px;"><figure class="screenshot"><img src="images/screenshots/45-ex-9.png" alt="9 点の例" class="lightbox-trigger"><figcaption>9 点の例</figcaption></figure></div></div>
+        </section>
+        <section><h2>4 点・5 点で保存したとき</h2><p>そのまま使えますが、管理画面の「サイト共通パターン」の下に、6 点以上をすすめる文が出ます。</p><figure class="screenshot"><img src="images/screenshots/25-status-4dots.png" alt="4 点で保存したときの「現在の状態」" class="lightbox-trigger"><figcaption>4 点で保存したときの「現在の状態」</figcaption></figure>
+        </section>
+        <section><h2>選び方のこつ</h2><ul><li>上の段をまっすぐ、などの分かりやすい形だけで終わらせず、途中で向きを変えます。</li><li>サイトの名前の頭文字など、想像しやすい形は避けます。</li><li>このマニュアルの写真と同じパターンは使わないでください。</li><li>画面を見られる場所では、なぞるところを手で隠します。</li></ul>
+        </section>
+        <div class="callout callout-warning">
+        <div class="callout-title">パスワードも大切です</div><p>パターンは、パスワードの代わりではなく追加の確認です。パスワードも、長くて推測されにくいものにしてください。</p></div>
+
+        <nav class="page-nav">
+            <a href="login-mobile.html" class="prev">&laquo; パターンの入力のしかた</a>
+            <a href="login-errors.html" class="next">ログインに失敗したとき &raquo;</a>
+        </nav>
+
+        <footer class="manual-footer">
+            <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛 (Tsuyoshi Kashiwazaki)</a></p>
+            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.2 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
+        </footer>
+    </main>
+
+    <div class="lightbox"></div>
+    <script src="js/manual.js"></script>
+</body>
+</html>

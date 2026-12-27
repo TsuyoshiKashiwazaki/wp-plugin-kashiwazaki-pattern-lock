@@ -3,7 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>インストール・初期設定 - Kashiwazaki Pattern Lock マニュアル</title>
+    <title>インストール - Kashiwazaki Pattern Lock マニュアル</title>
+    <meta name="description" content="プラグインを入れて有効にするまでの手順です。有効にしただけでは、ログインのしかたは変わりません。">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
@@ -11,133 +12,69 @@
     <nav class="sidebar">
         <div class="sidebar-header">
             <h2 style="color:#fff;">Kashiwazaki Pattern Lock</h2>
-            <span class="version">v1.0.1</span>
-            <img src="images/main-visual.png" alt="" style="width:100%;border-radius:4px;margin-top:8px;">
+            <span class="version">v1.0.2</span>
+            <img src="images/main-visual.png" alt="" style="width:100%;margin-top:8px;">
         </div>
         <ul>
+            <li class="section-label">はじめに</li>
             <li><a href="index.html">概要</a></li>
-            <li><a href="setup.html">インストール・初期設定</a></li>
-            <li><a href="login.html">ログイン画面のパターン入力</a></li>
-            <li><a href="admin-initial.html">管理画面：初期設定</a></li>
-            <li><a href="admin.html">管理画面：設定済み</a></li>
-            <li><a href="troubleshooting.html">トラブルシューティング</a></li>
+            <li><a href="setup.html">インストール</a></li>
+            <li><a href="admin-initial.html">最初のパターンを決める</a></li>
+            <li><a href="check.html">設定した後に確かめる</a></li>
+            <li class="section-label">ログインする</li>
+            <li><a href="login.html">ログイン画面の使い方</a></li>
+            <li><a href="login-mobile.html">パターンの入力のしかた</a></li>
+            <li><a href="pattern-rules.html">パターンの決まりと選び方</a></li>
+            <li><a href="login-errors.html">ログインに失敗したとき</a></li>
+            <li class="section-label">管理画面</li>
+            <li><a href="admin.html">管理画面の見方</a></li>
+            <li><a href="change.html">パターンの変更</a></li>
+            <li><a href="clear.html">パターンの解除</a></li>
+            <li><a href="limits.html">ログイン制限の設定</a></li>
+            <li><a href="unlock.html">いまの制限と解除</a></li>
+            <li><a href="cloudflare.html">Cloudflare を使っているサイト</a></li>
+            <li class="section-label">もっと知る</li>
+            <li><a href="scope.html">パターンが必要な場所</a></li>
+            <li><a href="examples.html">目的別の使い方の例</a></li>
+            <li class="section-label">困ったとき</li>
+            <li><a href="recovery.html">パターンを忘れたとき</a></li>
+            <li><a href="maintenance.html">更新・停止・削除</a></li>
+            <li><a href="troubleshooting.html">困ったとき</a></li>
             <li><a href="glossary.html">用語集</a></li>
         </ul>
     </nav>
 
     <main class="content">
-        <h1>インストール・初期設定</h1>
-        <p class="lead">プラグインを有効化してから、最初のパターンを設定するまでの流れです。設定が終わるまでは、ログインは今までどおりユーザー名とパスワードだけで行えます。</p>
+        <h1>インストール</h1>
+        
+        <p class="lead">プラグインを入れて有効にするまでの手順です。有効にしただけでは、ログインのしかたは変わりません。</p>
 
-        <figure class="infographic">
-            <img src="images/infographics/setup.png" alt="インストールから初期設定までの流れ">
-            <figcaption>図: インストールから初期設定までの流れ</figcaption>
-        </figure>
-
-        <section>
-            <h2>1. プラグインを入れて有効化する</h2>
-            <ol class="step">
-                <li>
-                    <div class="step-number">1</div>
-                    <div class="step-content">
-                        <p>プラグインのフォルダーを <strong>wp-content/plugins/</strong> にアップロードします。</p>
-                    </div>
-                </li>
-                <li>
-                    <div class="step-number">2</div>
-                    <div class="step-content">
-                        <p>管理画面の「プラグイン」→「インストール済みプラグイン」を開き、<strong>Kashiwazaki Pattern Lock</strong> の「有効化」を押します。</p>
-                    </div>
-                </li>
-                <li>
-                    <div class="step-number">3</div>
-                    <div class="step-content">
-                        <p>有効化すると、管理画面に<strong>初期設定画面</strong>が自動で開きます。開かない場合は、左メニューの <strong>Kashiwazaki Pattern Lock</strong>、またはプラグイン一覧の「初期設定」リンクから開けます。</p>
-                    </div>
-                </li>
-            </ol>
-
-            <div class="callout callout-note">
-                <div class="callout-title">複数のプラグインをまとめて有効化したとき</div>
-                <p>一括で有効化したときは自動で移動しません。プラグイン一覧の「初期設定」リンクから開いてください。</p>
-            </div>
+        <figure class="infographic"><img src="images/infographics/setup.png" alt="有効にしてから、パターンを保存するまでの流れ" class="lightbox-trigger"><figcaption>有効にしてから、パターンを保存するまでの流れ</figcaption></figure>
+        <section><h2>ZIP ファイルから入れる</h2>
+        <div class="step"><div class="step-number">1</div><div class="step-content"><p>管理画面の左のメニューで「プラグイン」→「プラグインを追加」を開き、上の「プラグインのアップロード」を押します。</p><figure class="screenshot"><img src="images/screenshots/01-upload.png" alt="ZIP ファイルを選ぶ画面" class="lightbox-trigger"><figcaption>ZIP ファイルを選ぶ画面</figcaption></figure></div></div>
+        <div class="step"><div class="step-number">2</div><div class="step-content"><p>プラグインの ZIP ファイルを選び、「今すぐインストール」を押します。</p></div></div>
+        <div class="step"><div class="step-number">3</div><div class="step-content"><p>終わったら「プラグインを有効化」を押します。初期設定の画面が自動で開きます。</p><figure class="screenshot"><img src="images/screenshots/05-setup.png" alt="有効にすると開く、初期設定の画面" class="lightbox-trigger"><figcaption>有効にすると開く、初期設定の画面</figcaption></figure></div></div>
         </section>
-
-        <section>
-            <h2>2. プラグイン一覧での表示</h2>
-            <p>プラグイン一覧には、このプラグイン専用のリンクと案内が表示されます。</p>
-
-            <figure class="screenshot">
-                <img src="images/16-plugin-notice.png" alt="プラグイン一覧の上部に出る案内">
-                <figcaption>パターンが未設定の間は、画面上部に設定をうながす案内が出ます。</figcaption>
-            </figure>
-            <p>案内には「Kashiwazaki Pattern Lock: パターンがまだ設定されていません。初期設定画面でパターンを設定してください。」と表示されます。リンクを押すと、そのまま設定画面が開きます。</p>
-
-            <figure class="screenshot">
-                <img src="images/15-plugin-row.png" alt="プラグイン一覧の Kashiwazaki Pattern Lock の行">
-                <figcaption>「初期設定」（設定済みのときは「設定」）リンクから、いつでも設定画面を開けます。</figcaption>
-            </figure>
-
-            <table>
-                <thead>
-                    <tr><th>表示</th><th>意味</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>初期設定</td><td>まだパターンが設定されていません。このリンクから設定画面を開けます。</td></tr>
-                    <tr><td>設定</td><td>パターンが設定済みです。このリンクから設定画面を開けます。</td></tr>
-                </tbody>
-            </table>
+        <section><h2>フォルダを直接置く</h2><p>FTP やサーバーのファイルマネージャーを使う場合の手順です。</p>
+        <div class="step"><div class="step-number">1</div><div class="step-content"><p>プラグインのフォルダを、サイトの <strong>wp-content/plugins/</strong> の中に置きます。フォルダの名前は変えません。</p></div></div>
+        <div class="step"><div class="step-number">2</div><div class="step-content"><p>管理画面の「プラグイン」→「インストール済みプラグイン」を開きます。</p></div></div>
+        <div class="step"><div class="step-number">3</div><div class="step-content"><p>「Kashiwazaki Pattern Lock」の「有効化」を押します。</p></div></div>
         </section>
-
-        <section>
-            <h2>3. 最初のパターンを設定する</h2>
-            <p>初期設定画面で、サイト共通のパターンを決めます。くわしい操作は<a href="admin-initial.html">管理画面：初期設定</a>をご覧ください。</p>
-
-            <figure class="screenshot">
-                <img src="images/06-admin-initial.png" alt="初期設定画面の全体">
-                <figcaption>初期設定画面。9点の盤面が2つ並びます。</figcaption>
-            </figure>
-
-            <div class="callout callout-tip">
-                <div class="callout-title">おすすめ</div>
-                <p>使う点は多いほど推測されにくくなります。6点以上をおすすめします。</p>
-            </div>
-
-            <div class="callout callout-warning">
-                <div class="callout-title">設定する前にご確認ください</div>
-                <p>設定すると、次回のログインからパターンが必要になります。パターンを忘れると管理画面に入れなくなります。復旧の手順は<a href="troubleshooting.html#forgot">トラブルシューティング</a>にまとめています。</p>
-            </div>
+        <section><h2>プラグイン一覧の見え方</h2><p>有効にすると、名前の下に「初期設定」のリンクが出ます。説明の下の「マニュアル」を押すと、このマニュアルが開きます。</p><figure class="screenshot"><img src="images/screenshots/02-plugin-row.png" alt="パターンを決める前。「初期設定」が出ます" class="lightbox-trigger"><figcaption>パターンを決める前。「初期設定」が出ます</figcaption></figure><p>パターンを決めたあとは、「初期設定」が「設定」に変わります。</p><figure class="screenshot"><img src="images/screenshots/26-plugin-row-set.png" alt="パターンを決めたあと。「設定」に変わります" class="lightbox-trigger"><figcaption>パターンを決めたあと。「設定」に変わります</figcaption></figure>
         </section>
-
-        <section>
-            <h2>4. 管理メニューの場所</h2>
-            <p>設定画面は、管理画面の左メニューにも <strong>Kashiwazaki Pattern Lock</strong> として表示されます。メニューの並びは「設定」のすぐ下です。</p>
-            <p>パターンが未設定のときは初期設定画面、設定済みのときは管理画面が開きます。</p>
+        <section><h2>初期設定の画面が開かないとき</h2><p>ほかのプラグインと一緒に有効にしたときは、自動では開きません。次のどれかから開けます。</p><ul><li>プラグイン一覧の「初期設定」</li><li>左のメニューの「Kashiwazaki Pattern Lock」</li><li>プラグイン一覧の上に出る案内の「初期設定画面」</li></ul><figure class="screenshot"><img src="images/screenshots/03-setup-notice.png" alt="パターンが決まるまで、プラグイン一覧の上に出る案内" class="lightbox-trigger"><figcaption>パターンが決まるまで、プラグイン一覧の上に出る案内</figcaption></figure><figure class="screenshot" style="max-width:360px"><img src="images/screenshots/04-menu.png" alt="左のメニュー。赤い枠のところを押します" class="lightbox-trigger"><figcaption>左のメニュー。赤い枠のところを押します</figcaption></figure>
         </section>
-
-        <section>
-            <h2>5. 設定後に起きること</h2>
-            <table>
-                <thead>
-                    <tr><th>きっかけ</th><th>起きること</th></tr>
-                </thead>
-                <tbody>
-                    <tr><td>プラグインを有効化</td><td>パターンが未設定の間は、ログインはこれまでどおりです。</td></tr>
-                    <tr><td>パターンを保存</td><td>次回のログインからパターンが必要になります。画面は「設定済み」の管理画面に変わります。</td></tr>
-                    <tr><td>プラグインを無効化</td><td>パターン入力欄が消え、標準のログインに戻ります。設定内容は残ります。</td></tr>
-                    <tr><td>プラグインを削除</td><td>設定内容と失敗回数の記録が削除されます。</td></tr>
-                </tbody>
-            </table>
-        </section>
+        <div class="callout callout-tip">
+        <div class="callout-title">あわてなくて大丈夫です</div><p>パターンを保存するまでは、いままでどおりユーザー名とパスワードだけでログインできます。準備ができてから次へ進んでください。</p></div>
 
         <nav class="page-nav">
             <a href="index.html" class="prev">&laquo; 概要</a>
-            <a href="login.html" class="next">ログイン画面のパターン入力 &raquo;</a>
+            <a href="admin-initial.html" class="next">最初のパターンを決める &raquo;</a>
         </nav>
 
         <footer class="manual-footer">
             <p>作者: <a href="https://www.tsuyoshikashiwazaki.jp/profile/" target="_blank" rel="noopener">柏崎剛 (Tsuyoshi Kashiwazaki)</a></p>
-            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.1 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
+            <p>プラグイン: Kashiwazaki Pattern Lock v1.0.2 | <a href="https://www.tsuyoshikashiwazaki.jp" target="_blank" rel="noopener">公式サイト</a></p>
         </footer>
     </main>
 
